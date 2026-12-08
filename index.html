@@ -88,6 +88,10 @@ main { padding: 20px 0 8px; }
 .facts dd { margin: 0; font-weight: 600; }
 .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; padding-top: 4px; }
 .tag { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; }
+.standing { margin-top: 36px; }
+.standing h2 { font-size: 20px; margin: 0 0 4px; }
+.standing .lead-s { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+.is-ongoing .badge { background: var(--line); color: var(--muted); }
 .empty { display: none; text-align: center; color: var(--muted); padding: 40px 0; }
 
 .cta {
@@ -112,7 +116,7 @@ footer p { margin: 0 0 6px; }
     <h1>福岡の補助金・助成金一覧<br>いま募集中のものを締切順に</h1>
     <p class="lead">福岡市・福岡県・県内の市町村と国の補助金・助成金をまとめています。事業者向けのほか、子育て・住まい・省エネなど、くらしに使える制度も載せています。毎週更新しています。</p>
     <div class="stats">
-      <span><strong id="open-count">20</strong>件が募集中</span>
+      <span><strong id="open-count">19</strong>件が募集中</span>
       <span><strong id="hot-count">–</strong>件が2週間以内に締切</span>
       <span>最終更新 <time datetime="2026-12-09">2026年12月9日</time></span>
     </div>
@@ -121,7 +125,7 @@ footer p { margin: 0 0 6px; }
 
 <div class="filters">
   <div class="wrap">
-    <div class="tabs" role="tablist" aria-label="対象で切り替え"><button type="button" class="tab" role="tab" data-aud="business" aria-selected="true">事業者向け<span class="tab-n">20</span></button><button type="button" class="tab" role="tab" data-aud="life" aria-selected="false">くらし向け<span class="tab-n">8</span></button></div>
+    <div class="tabs" role="tablist" aria-label="対象で切り替え"><button type="button" class="tab" role="tab" data-aud="business" aria-selected="true">事業者向け<span class="tab-n">19</span></button><button type="button" class="tab" role="tab" data-aud="life" aria-selected="false">くらし向け<span class="tab-n">5</span></button></div>
     <div class="row">
       <input type="search" id="q" autocomplete="off" placeholder="キーワード（例：キッチンカー、エアコン）" aria-label="キーワードで絞り込む">
       <select id="area" aria-label="地域"><option value="">すべての地域</option><option value="福岡市">福岡市</option><option value="福岡県">福岡県</option><option value="久留米市">久留米市</option><option value="古賀市">古賀市</option><option value="宗像市">宗像市</option><option value="小郡市">小郡市</option><option value="飯塚市">飯塚市</option><option value="全国">全国</option></select>
@@ -131,7 +135,7 @@ footer p { margin: 0 0 6px; }
       </select>
     </div>
     <div class="row">
-      <div class="chips" role="group" aria-label="目的で絞り込む"><button type="button" class="chip" data-aud="business" data-tag="創業" aria-pressed="false">創業</button><button type="button" class="chip" data-aud="business" data-tag="販路開拓" aria-pressed="false">販路開拓</button><button type="button" class="chip" data-aud="business" data-tag="設備投資" aria-pressed="false">設備投資</button><button type="button" class="chip" data-aud="business" data-tag="IT・デジタル" aria-pressed="false">IT・デジタル</button><button type="button" class="chip" data-aud="business" data-tag="人材" aria-pressed="false">人材</button><button type="button" class="chip" data-aud="business" data-tag="飲食・食品" aria-pressed="false">飲食・食品</button><button type="button" class="chip" data-aud="business" data-tag="海外" aria-pressed="false">海外</button><button type="button" class="chip" data-aud="business" data-tag="環境・省エネ" aria-pressed="false">環境・省エネ</button><button type="button" class="chip" data-aud="business" data-tag="防災" aria-pressed="false">防災</button><button type="button" class="chip" data-aud="business" data-tag="事業承継" aria-pressed="false">事業承継</button><button type="button" class="chip" data-aud="business" data-tag="その他" aria-pressed="false">その他</button><button type="button" class="chip" data-aud="life" data-tag="子育て" aria-pressed="false">子育て</button><button type="button" class="chip" data-aud="life" data-tag="住まい" aria-pressed="false">住まい</button><button type="button" class="chip" data-aud="life" data-tag="省エネ・太陽光" aria-pressed="false">省エネ・太陽光</button><button type="button" class="chip" data-aud="life" data-tag="学び・就職" aria-pressed="false">学び・就職</button></div>
+      <div class="chips" role="group" aria-label="目的で絞り込む"><button type="button" class="chip" data-aud="business" data-tag="創業" aria-pressed="false">創業</button><button type="button" class="chip" data-aud="business" data-tag="販路開拓" aria-pressed="false">販路開拓</button><button type="button" class="chip" data-aud="business" data-tag="設備投資" aria-pressed="false">設備投資</button><button type="button" class="chip" data-aud="business" data-tag="IT・デジタル" aria-pressed="false">IT・デジタル</button><button type="button" class="chip" data-aud="business" data-tag="人材" aria-pressed="false">人材</button><button type="button" class="chip" data-aud="business" data-tag="飲食・食品" aria-pressed="false">飲食・食品</button><button type="button" class="chip" data-aud="business" data-tag="海外" aria-pressed="false">海外</button><button type="button" class="chip" data-aud="business" data-tag="環境・省エネ" aria-pressed="false">環境・省エネ</button><button type="button" class="chip" data-aud="business" data-tag="防災" aria-pressed="false">防災</button><button type="button" class="chip" data-aud="business" data-tag="事業承継" aria-pressed="false">事業承継</button><button type="button" class="chip" data-aud="business" data-tag="その他" aria-pressed="false">その他</button><button type="button" class="chip" data-aud="life" data-tag="子育て" aria-pressed="false">子育て</button><button type="button" class="chip" data-aud="life" data-tag="住まい" aria-pressed="false">住まい</button><button type="button" class="chip" data-aud="life" data-tag="省エネ・太陽光" aria-pressed="false">省エネ・太陽光</button><button type="button" class="chip" data-aud="life" data-tag="障がい・福祉" aria-pressed="false">障がい・福祉</button><button type="button" class="chip" data-aud="life" data-tag="医療・健康" aria-pressed="false">医療・健康</button><button type="button" class="chip" data-aud="life" data-tag="学び・就職" aria-pressed="false">学び・就職</button></div>
     </div>
     <div class="row">
       <label class="toggle"><input type="checkbox" id="show-paused" checked> 受付停止中も表示する</label>
@@ -522,24 +526,6 @@ footer p { margin: 0 0 6px; }
   <div class="tags"><span class="tag">子育て</span><span class="tag">学び・就職</span></div>
 </article>
 <article class="card" data-aud="business"
-  data-area="福岡市" data-tags="その他"
-  data-deadline="" data-max="100000"
-  data-status="open" data-text="福岡市 高度化促進補助金（組織化）市内の中小企業が協同組合などを設立する費用の一部を助成。">
-  <div class="card-head">
-    <span class="badge" data-badge></span>
-    <span class="area">福岡市</span>
-  </div>
-  <h3><a href="https://www.city.fukuoka.lg.jp/keizai/keieishien/business/kumiai.html" target="_blank" rel="noopener">福岡市 高度化促進補助金（組織化）</a></h3>
-  <p class="summary">市内の中小企業が協同組合などを設立する費用の一部を助成。</p>
-  <dl class="facts">
-    
-    <div><dt>締切</dt><dd>随時（組合の設立登記前）</dd></div>
-    <div><dt>上限額</dt><dd>10万円＋組合員数×500円</dd></div>
-    
-  </dl>
-  <div class="tags"><span class="tag">その他</span></div>
-</article>
-<article class="card" data-aud="business"
   data-area="福岡市" data-tags="人材"
   data-deadline="" data-max="500000"
   data-status="open" data-text="福岡市 中小企業奨学金返還支援事業補助金社員の奨学金返還を支援する市内中小企業に、企業負担の半分を補助。">
@@ -574,60 +560,6 @@ footer p { margin: 0 0 6px; }
     
   </dl>
   <div class="tags"><span class="tag">省エネ・太陽光</span></div>
-</article>
-<article class="card" data-aud="life"
-  data-area="福岡市" data-tags="住まい"
-  data-deadline="" data-max="0"
-  data-status="open" data-text="空き家活用補助金（市街化調整区域の定住化促進）市街化調整区域の空き家に住む・貸す場合に、改修工事費や家財道具の撤去費の一部が助成されます。">
-  <div class="card-head">
-    <span class="badge" data-badge></span>
-    <span class="area">福岡市</span>
-  </div>
-  <h3><a href="https://www.city.fukuoka.lg.jp/jutaku-toshi/chiikikeikaku/life/akiyakatsuyou.html" target="_blank" rel="noopener">空き家活用補助金（市街化調整区域の定住化促進）</a></h3>
-  <p class="summary">市街化調整区域の空き家に住む・貸す場合に、改修工事費や家財道具の撤去費の一部が助成されます。</p>
-  <dl class="facts">
-    <div><dt>対象</dt><dd>市外などから市街化調整区域の空き家に移り住む人、その空き家を貸す人</dd></div>
-    <div><dt>締切</dt><dd>随時（予算に達したら終了）</dd></div>
-    <div><dt>上限額</dt><dd>要確認</dd></div>
-    
-  </dl>
-  <div class="tags"><span class="tag">住まい</span></div>
-</article>
-<article class="card" data-aud="life"
-  data-area="福岡市" data-tags="住まい"
-  data-deadline="" data-max="204000"
-  data-status="open" data-text="建築物の耐震診断費補助（旧耐震の住宅など）旧耐震基準の住宅などの耐震診断費の3分の2が補助されます。令和8年度から対象がすべての建物に広がりました。">
-  <div class="card-head">
-    <span class="badge" data-badge></span>
-    <span class="area">福岡市</span>
-  </div>
-  <h3><a href="https://www.city.fukuoka.lg.jp/jutaku-toshi/bid_safe/life/0001878.html" target="_blank" rel="noopener">建築物の耐震診断費補助（旧耐震の住宅など）</a></h3>
-  <p class="summary">旧耐震基準の住宅などの耐震診断費の3分の2が補助されます。令和8年度から対象がすべての建物に広がりました。</p>
-  <dl class="facts">
-    <div><dt>対象</dt><dd>昭和56年5月31日以前に着工した建物の所有者</dd></div>
-    <div><dt>締切</dt><dd>要確認（事前相談が必要）</dd></div>
-    <div><dt>上限額</dt><dd>戸建ては詳細診断20.4万円・簡易診断4.72万円</dd></div>
-    <div><dt>補助率</dt><dd>2/3</dd></div>
-  </dl>
-  <div class="tags"><span class="tag">住まい</span></div>
-</article>
-<article class="card" data-aud="life"
-  data-area="福岡市" data-tags="住まい"
-  data-deadline="" data-max="0"
-  data-status="open" data-text="ブロック塀等除却費補助道路に面した高さ1m以上の危険なブロック塀などを取り壊す費用の一部が補助されます。">
-  <div class="card-head">
-    <span class="badge" data-badge></span>
-    <span class="area">福岡市</span>
-  </div>
-  <h3><a href="https://www.city.fukuoka.lg.jp/jutaku-toshi/bid_safe/life/3609.html" target="_blank" rel="noopener">ブロック塀等除却費補助</a></h3>
-  <p class="summary">道路に面した高さ1m以上の危険なブロック塀などを取り壊す費用の一部が補助されます。</p>
-  <dl class="facts">
-    <div><dt>対象</dt><dd>道路に面した危険なブロック塀の所有者</dd></div>
-    <div><dt>締切</dt><dd>要確認（工事契約の前に申請が必要）</dd></div>
-    <div><dt>上限額</dt><dd>要確認（令和8年度に引き上げ）</dd></div>
-    
-  </dl>
-  <div class="tags"><span class="tag">住まい</span></div>
 </article>
 <article class="card" data-aud="life"
   data-area="福岡県" data-tags="子育て"
@@ -668,6 +600,193 @@ footer p { margin: 0 0 6px; }
     </div>
     <p class="empty" id="empty">条件に合う補助金がありません。条件をゆるめてみてください。</p>
 
+    <section class="standing" id="standing">
+      <h2>いつでも申請できる制度</h2>
+      <p class="lead-s">締切のない常設の制度です。年度ごとの予算に限りがあるものや、工事・購入の前に申請が必要なものが多いので、早めに窓口へ相談してください。<span id="standing-count"></span></p>
+      <div class="grid" id="grid-standing">
+<article class="card is-ongoing" data-aud="life"
+  data-area="福岡市" data-tags="住まい"
+  data-deadline="" data-max="0"
+  data-status="open" data-text="ブロック塀等除却費補助道路に面した高さ1m以上の危険なブロック塀などを取り壊す費用の一部が補助されます。">
+  <div class="card-head">
+    <span class="badge" data-badge>随時</span>
+    <span class="area">福岡市</span>
+  </div>
+  <h3><a href="https://www.city.fukuoka.lg.jp/jutaku-toshi/bid_safe/life/3609.html" target="_blank" rel="noopener">ブロック塀等除却費補助</a></h3>
+  <p class="summary">道路に面した高さ1m以上の危険なブロック塀などを取り壊す費用の一部が補助されます。</p>
+  <dl class="facts">
+    <div><dt>対象</dt><dd>道路に面した危険なブロック塀の所有者</dd></div>
+    <div><dt>申請</dt><dd>随時（工事契約の前に申請が必要）</dd></div>
+    <div><dt>上限額</dt><dd>要確認（令和8年度に引き上げ）</dd></div>
+    
+  </dl>
+  <div class="tags"><span class="tag">住まい</span></div>
+</article>
+<article class="card is-ongoing" data-aud="life"
+  data-area="福岡市" data-tags="住まい"
+  data-deadline="" data-max="332000"
+  data-status="open" data-text="合併処理浄化槽設置助成公共下水道などの区域外の住宅で、合併処理浄化槽を新設・転換する費用の4割が助成されます。">
+  <div class="card-head">
+    <span class="badge" data-badge>随時</span>
+    <span class="area">福岡市</span>
+  </div>
+  <h3><a href="https://www.city.fukuoka.lg.jp/doro-gesuido/gesuidoujigyou/life/gappeisyorijyoukasoujyoseiseido.html" target="_blank" rel="noopener">合併処理浄化槽設置助成</a></h3>
+  <p class="summary">公共下水道などの区域外の住宅で、合併処理浄化槽を新設・転換する費用の4割が助成されます。</p>
+  <dl class="facts">
+    <div><dt>対象</dt><dd>下水道の区域外で、住宅に合併処理浄化槽を設置する人</dd></div>
+    <div><dt>申請</dt><dd>随時（工事の前に申請）</dd></div>
+    <div><dt>上限額</dt><dd>5人槽で33.2万円（人槽により異なる）</dd></div>
+    <div><dt>補助率</dt><dd>設置費用の4割</dd></div>
+  </dl>
+  <div class="tags"><span class="tag">住まい</span></div>
+</article>
+<article class="card is-ongoing" data-aud="life"
+  data-area="福岡市" data-tags="住まい"
+  data-deadline="" data-max="204000"
+  data-status="open" data-text="建築物の耐震診断費補助（旧耐震の住宅など）旧耐震基準の住宅などの耐震診断費の3分の2が補助されます。令和8年度から対象がすべての建物に広がりました。">
+  <div class="card-head">
+    <span class="badge" data-badge>随時</span>
+    <span class="area">福岡市</span>
+  </div>
+  <h3><a href="https://www.city.fukuoka.lg.jp/jutaku-toshi/bid_safe/life/0001878.html" target="_blank" rel="noopener">建築物の耐震診断費補助（旧耐震の住宅など）</a></h3>
+  <p class="summary">旧耐震基準の住宅などの耐震診断費の3分の2が補助されます。令和8年度から対象がすべての建物に広がりました。</p>
+  <dl class="facts">
+    <div><dt>対象</dt><dd>昭和56年5月31日以前に着工した建物の所有者</dd></div>
+    <div><dt>申請</dt><dd>随時（事前相談が必要）</dd></div>
+    <div><dt>上限額</dt><dd>戸建ては詳細診断20.4万円・簡易診断4.72万円</dd></div>
+    <div><dt>補助率</dt><dd>2/3</dd></div>
+  </dl>
+  <div class="tags"><span class="tag">住まい</span></div>
+</article>
+<article class="card is-ongoing" data-aud="life"
+  data-area="福岡市" data-tags="住まい"
+  data-deadline="" data-max="1500000"
+  data-status="open" data-text="木造戸建住宅の耐震改修工事費補助（耐震シェルターも対象）耐震診断で評点1.0未満の木造住宅を改修する費用の80％（150万円まで）、高齢者等の世帯の耐震シェルター設置費の40％が補助されます。">
+  <div class="card-head">
+    <span class="badge" data-badge>随時</span>
+    <span class="area">福岡市</span>
+  </div>
+  <h3><a href="https://www.city.fukuoka.lg.jp/jutaku-toshi/bid_safe/life/1656.html" target="_blank" rel="noopener">木造戸建住宅の耐震改修工事費補助（耐震シェルターも対象）</a></h3>
+  <p class="summary">耐震診断で評点1.0未満の木造住宅を改修する費用の80％（150万円まで）、高齢者等の世帯の耐震シェルター設置費の40％が補助されます。</p>
+  <dl class="facts">
+    <div><dt>対象</dt><dd>昭和56年5月31日以前に着工した2階建て以下の木造戸建住宅の所有者</dd></div>
+    <div><dt>申請</dt><dd>随時（工事契約の約1か月前までに申請・予算に限りあり）</dd></div>
+    <div><dt>上限額</dt><dd>改修工事150万円・耐震シェルター等25万円</dd></div>
+    <div><dt>補助率</dt><dd>改修80%・シェルター40%</dd></div>
+  </dl>
+  <div class="tags"><span class="tag">住まい</span></div>
+</article>
+<article class="card is-ongoing" data-aud="business"
+  data-area="福岡市" data-tags="その他"
+  data-deadline="" data-max="100000"
+  data-status="open" data-text="福岡市 高度化促進補助金（組織化）市内の中小企業が協同組合などを設立する費用の一部を助成。">
+  <div class="card-head">
+    <span class="badge" data-badge>随時</span>
+    <span class="area">福岡市</span>
+  </div>
+  <h3><a href="https://www.city.fukuoka.lg.jp/keizai/keieishien/business/kumiai.html" target="_blank" rel="noopener">福岡市 高度化促進補助金（組織化）</a></h3>
+  <p class="summary">市内の中小企業が協同組合などを設立する費用の一部を助成。</p>
+  <dl class="facts">
+    
+    <div><dt>申請</dt><dd>随時（組合の設立登記前）</dd></div>
+    <div><dt>上限額</dt><dd>10万円＋組合員数×500円</dd></div>
+    
+  </dl>
+  <div class="tags"><span class="tag">その他</span></div>
+</article>
+<article class="card is-ongoing" data-aud="life"
+  data-area="福岡市" data-tags="障がい・福祉"
+  data-deadline="" data-max="0"
+  data-status="open" data-text="福祉タクシー料金助成（タクシー利用券）重度の障がいのある人に、タクシーで使える500円の利用券が交付されます。申請月によって枚数が変わります。">
+  <div class="card-head">
+    <span class="badge" data-badge>随時</span>
+    <span class="area">福岡市</span>
+  </div>
+  <h3><a href="https://www.city.fukuoka.lg.jp/fukushi/syougaisyashien/health/taxi_8_1.html" target="_blank" rel="noopener">福祉タクシー料金助成（タクシー利用券）</a></h3>
+  <p class="summary">重度の障がいのある人に、タクシーで使える500円の利用券が交付されます。申請月によって枚数が変わります。</p>
+  <dl class="facts">
+    <div><dt>対象</dt><dd>重度の障がいがあり、本人と配偶者が市民税非課税の在宅の市民</dd></div>
+    <div><dt>申請</dt><dd>随時（年度ごとに1回申請）</dd></div>
+    <div><dt>上限額</dt><dd>500円券を年間最大55枚</dd></div>
+    
+  </dl>
+  <div class="tags"><span class="tag">障がい・福祉</span></div>
+</article>
+<article class="card is-ongoing" data-aud="life"
+  data-area="福岡市" data-tags="住まい"
+  data-deadline="" data-max="0"
+  data-status="open" data-text="空き家活用補助金（市街化調整区域の定住化促進）市街化調整区域の空き家に住む・貸す場合に、改修工事費や家財道具の撤去費の一部が助成されます。">
+  <div class="card-head">
+    <span class="badge" data-badge>随時</span>
+    <span class="area">福岡市</span>
+  </div>
+  <h3><a href="https://www.city.fukuoka.lg.jp/jutaku-toshi/chiikikeikaku/life/akiyakatsuyou.html" target="_blank" rel="noopener">空き家活用補助金（市街化調整区域の定住化促進）</a></h3>
+  <p class="summary">市街化調整区域の空き家に住む・貸す場合に、改修工事費や家財道具の撤去費の一部が助成されます。</p>
+  <dl class="facts">
+    <div><dt>対象</dt><dd>市外などから市街化調整区域の空き家に移り住む人、その空き家を貸す人</dd></div>
+    <div><dt>申請</dt><dd>随時（予算に達したら終了）</dd></div>
+    <div><dt>上限額</dt><dd>要確認</dd></div>
+    
+  </dl>
+  <div class="tags"><span class="tag">住まい</span></div>
+</article>
+<article class="card is-ongoing" data-aud="life"
+  data-area="福岡県" data-tags="子育て,学び・就職"
+  data-deadline="" data-max="200000"
+  data-status="open" data-text="福岡県 ひとり親の自立支援教育訓練給付金ひとり親が就職のために教育訓練講座を受けるとき、受講料の6割が支給されます。">
+  <div class="card-head">
+    <span class="badge" data-badge>随時</span>
+    <span class="area">福岡県</span>
+  </div>
+  <h3><a href="https://www.pref.fukuoka.lg.jp/contents/hitorioyakyuuhukin.html" target="_blank" rel="noopener">福岡県 ひとり親の自立支援教育訓練給付金</a></h3>
+  <p class="summary">ひとり親が就職のために教育訓練講座を受けるとき、受講料の6割が支給されます。</p>
+  <dl class="facts">
+    <div><dt>対象</dt><dd>県内の町村に住むひとり親（市に住む人は市の福祉事務所へ）</dd></div>
+    <div><dt>申請</dt><dd>随時（講座の受講前に申請）</dd></div>
+    <div><dt>上限額</dt><dd>受講料の6割・20万円（講座により年40万円）</dd></div>
+    <div><dt>補助率</dt><dd>6割</dd></div>
+  </dl>
+  <div class="tags"><span class="tag">子育て</span><span class="tag">学び・就職</span></div>
+</article>
+<article class="card is-ongoing" data-aud="life"
+  data-area="福岡県" data-tags="子育て,医療・健康"
+  data-deadline="" data-max="50000"
+  data-status="open" data-text="福岡県 不育症検査費・治療費助成保険適用外の不育症の検査・治療費の2分の1（5万円まで）が助成されます。">
+  <div class="card-head">
+    <span class="badge" data-badge>随時</span>
+    <span class="area">福岡県</span>
+  </div>
+  <h3><a href="https://www.pref.fukuoka.lg.jp/contents/fuiku-dokujijosei.html" target="_blank" rel="noopener">福岡県 不育症検査費・治療費助成</a></h3>
+  <p class="summary">保険適用外の不育症の検査・治療費の2分の1（5万円まで）が助成されます。</p>
+  <dl class="facts">
+    <div><dt>対象</dt><dd>2回以上の流産・死産歴がある夫婦（福岡市・北九州市・久留米市に住む人は対象外）</dd></div>
+    <div><dt>申請</dt><dd>随時（診療終了日の年度末まで）</dd></div>
+    <div><dt>上限額</dt><dd>5万円（1夫婦1回）</dd></div>
+    <div><dt>補助率</dt><dd>1/2</dd></div>
+  </dl>
+  <div class="tags"><span class="tag">子育て</span><span class="tag">医療・健康</span></div>
+</article>
+<article class="card is-ongoing" data-aud="life"
+  data-area="福岡県" data-tags="子育て,障がい・福祉"
+  data-deadline="" data-max="0"
+  data-status="open" data-text="福岡県 軽度・中等度難聴児の補聴器購入費助成身体障害者手帳の対象にならない難聴の子の補聴器購入費の一部が、市町村を通じて助成されます。">
+  <div class="card-head">
+    <span class="badge" data-badge>随時</span>
+    <span class="area">福岡県</span>
+  </div>
+  <h3><a href="https://www.pref.fukuoka.lg.jp/contents/keityuudo.html" target="_blank" rel="noopener">福岡県 軽度・中等度難聴児の補聴器購入費助成</a></h3>
+  <p class="summary">身体障害者手帳の対象にならない難聴の子の補聴器購入費の一部が、市町村を通じて助成されます。</p>
+  <dl class="facts">
+    <div><dt>対象</dt><dd>身体障害者手帳の対象にならない軽度・中等度難聴の18歳以下の子（福岡市・北九州市は各市に確認）</dd></div>
+    <div><dt>申請</dt><dd>随時（窓口はお住まいの市町村）</dd></div>
+    <div><dt>上限額</dt><dd>要確認（市町村により異なる）</dd></div>
+    
+  </dl>
+  <div class="tags"><span class="tag">子育て</span><span class="tag">障がい・福祉</span></div>
+</article>
+      </div>
+    </section>
+
     <section class="cta">
       <p><strong>事業者向けの補助金は、どれが使えるか毎週 note で解説しています。</strong><br>
       新着・締切間近・受付再開の情報を、今週のポイントとあわせてお届けします。</p>
@@ -680,14 +799,17 @@ footer p { margin: 0 0 6px; }
   <div class="wrap">
     <p>掲載内容は jGrants（デジタル庁）、福岡市・福岡県の公開情報をもとに要約したものです。申請前に必ず公式の募集要項をご確認ください。</p>
     <p>締切や受付状況は予告なく変わることがあります。予算に達して早く終了する制度もあります。</p>
-    <p>くらし向けは、申し込みが必要で期間や予算枠のある制度を中心に載せています。児童手当などずっと続く制度は、お住まいの市区町村の窓口・公式ページでご確認ください。</p>
+    <p>くらし向けは、自分で申し込む必要がある制度を載せています。児童手当など、対象の方のほぼ全員が受け取る手当は載せていないので、お住まいの市区町村の窓口・公式ページでご確認ください。</p>
   </div>
 </footer>
 
 <script>
 (() => {
   const grid = document.getElementById('grid');
+  const gridS = document.getElementById('grid-standing');
+  const standing = document.getElementById('standing');
   const cards = [...grid.querySelectorAll('.card')];
+  const cardsS = [...gridS.querySelectorAll('.card')];
   const q = document.getElementById('q');
   const area = document.getElementById('area');
   const sort = document.getElementById('sort');
@@ -740,23 +862,29 @@ footer p { margin: 0 0 6px; }
     chips.forEach(ch => ch.hidden = ch.dataset.aud !== audSel);
     document.getElementById('open-count').textContent = openN[audSel];
     document.getElementById('hot-count').textContent = hotN[audSel];
-    for (const c of cards) {
+    const match = c => {
       const tags = c.dataset.tags.split(',');
-      const ok = !c.dataset.expired && c.dataset.aud === audSel
+      return !c.dataset.expired && c.dataset.aud === audSel
         && (!kw || c.dataset.text.toLowerCase().includes(kw))
         && (!a || c.dataset.area === a)
         && (!selected.size || tags.some(t => selected.has(t)))
         && (showPaused.checked || c.dataset.status !== 'paused');
-      c.hidden = !ok;
-      if (ok) shown++;
-    }
+    };
+    for (const c of cards) { const ok = match(c); c.hidden = !ok; if (ok) shown++; }
+    let shownS = 0;
+    for (const c of cardsS) { const ok = match(c); c.hidden = !ok; if (ok) shownS++; }
+    standing.hidden = !shownS;
+    document.getElementById('standing-count').textContent = `（${shownS}件）`;
     const key = c => sort.value === 'max'
       ? -Number(c.dataset.max)
       : (c.dataset.status === 'paused' ? 'z' : (c.dataset.deadline || 'y'));
     cards.slice().sort((x, y) => key(x) < key(y) ? -1 : key(x) > key(y) ? 1 : 0)
       .forEach(c => grid.appendChild(c));
+    if (sort.value === 'max') cardsS.slice().sort((x, y) => Number(y.dataset.max) - Number(x.dataset.max))
+      .forEach(c => gridS.appendChild(c));
+    else cardsS.forEach(c => gridS.appendChild(c));
     result.textContent = `${shown}件を表示中`;
-    empty.style.display = shown ? 'none' : 'block';
+    empty.style.display = (shown || shownS) ? 'none' : 'block';
   }
   apply();
   // ブラウザが「戻る」などで前回の入力値を復元したときも、表示を合わせる
