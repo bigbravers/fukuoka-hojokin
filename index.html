@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>福岡の補助金・助成金一覧【募集中・毎週更新】｜福岡の補助金ウィークリー</title>
-<meta name="description" content="福岡市・福岡県・県内市町村と、福岡の小規模事業者が使える国の補助金のうち、いま募集中のものを締切順にまとめています。毎週更新。">
+<title>福岡の補助金・助成金一覧【事業者・くらし｜募集中・毎週更新】｜福岡の補助金ウィークリー</title>
+<meta name="description" content="福岡市・福岡県・県内市町村と国の補助金・助成金のうち、いま募集中のものを締切順にまとめています。事業者向けに加え、子育て・住まい・省エネなど、くらし向けの制度も掲載。毎週更新。">
 <style>
 :root {
   --bg: #f7f6f2; --surface: #ffffff; --text: #1d2a26; --muted: #5d6b66;
@@ -20,6 +20,7 @@
   }
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body {
   margin: 0; background: var(--bg); color: var(--text);
   font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
@@ -34,6 +35,14 @@ h1 { font-size: clamp(24px, 5vw, 34px); line-height: 1.35; margin: 6px 0 12px; }
 .stats { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: var(--muted); }
 .stats strong { color: var(--text); font-size: 20px; margin-right: 2px; }
 
+.tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+.tab {
+  font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; flex: 1 1 0; max-width: 220px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+  border-radius: 10px; padding: 8px 12px; display: flex; justify-content: center; align-items: center; gap: 8px;
+}
+.tab[aria-selected=true] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.tab-n { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 0 8px; background: var(--accent-soft); color: var(--accent); }
 .filters { background: var(--bg); border-bottom: 1px solid var(--line); padding: 12px 0; }
 @media (min-width: 760px) { .filters { position: sticky; top: 0; z-index: 5; } }
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -101,19 +110,20 @@ footer p { margin: 0 0 6px; }
   <div class="wrap">
     <p class="eyebrow">福岡の補助金ウィークリー</p>
     <h1>福岡の補助金・助成金一覧<br>いま募集中のものを締切順に</h1>
-    <p class="lead">福岡市・福岡県・県内の市町村と、福岡の小規模事業者が使える国の補助金をまとめています。毎週更新しています。</p>
+    <p class="lead">福岡市・福岡県・県内の市町村と国の補助金・助成金をまとめています。事業者向けのほか、子育て・住まい・省エネなど、くらしに使える制度も載せています。毎週更新しています。</p>
     <div class="stats">
-      <span><strong>20</strong>件が募集中</span>
+      <span><strong id="open-count">20</strong>件が募集中</span>
       <span><strong id="hot-count">–</strong>件が2週間以内に締切</span>
-      <span>最終更新 <time datetime="2026-12-08">2026年12月8日</time></span>
+      <span>最終更新 <time datetime="2026-12-09">2026年12月9日</time></span>
     </div>
   </div>
 </header>
 
 <div class="filters">
   <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="対象で切り替え"><button type="button" class="tab" role="tab" data-aud="business" aria-selected="true">事業者向け<span class="tab-n">20</span></button><button type="button" class="tab" role="tab" data-aud="life" aria-selected="false">くらし向け<span class="tab-n">8</span></button></div>
     <div class="row">
-      <input type="search" id="q" autocomplete="off" placeholder="キーワード（例：キッチンカー、デジタル）" aria-label="キーワードで絞り込む">
+      <input type="search" id="q" autocomplete="off" placeholder="キーワード（例：キッチンカー、エアコン）" aria-label="キーワードで絞り込む">
       <select id="area" aria-label="地域"><option value="">すべての地域</option><option value="福岡市">福岡市</option><option value="福岡県">福岡県</option><option value="久留米市">久留米市</option><option value="古賀市">古賀市</option><option value="宗像市">宗像市</option><option value="小郡市">小郡市</option><option value="飯塚市">飯塚市</option><option value="全国">全国</option></select>
       <select id="sort" aria-label="並べ替え">
         <option value="deadline">締切が近い順</option>
@@ -121,7 +131,7 @@ footer p { margin: 0 0 6px; }
       </select>
     </div>
     <div class="row">
-      <div class="chips" role="group" aria-label="目的で絞り込む"><button type="button" class="chip" data-tag="創業" aria-pressed="false">創業</button><button type="button" class="chip" data-tag="販路開拓" aria-pressed="false">販路開拓</button><button type="button" class="chip" data-tag="設備投資" aria-pressed="false">設備投資</button><button type="button" class="chip" data-tag="IT・デジタル" aria-pressed="false">IT・デジタル</button><button type="button" class="chip" data-tag="人材" aria-pressed="false">人材</button><button type="button" class="chip" data-tag="飲食・食品" aria-pressed="false">飲食・食品</button><button type="button" class="chip" data-tag="海外" aria-pressed="false">海外</button><button type="button" class="chip" data-tag="環境・省エネ" aria-pressed="false">環境・省エネ</button><button type="button" class="chip" data-tag="防災" aria-pressed="false">防災</button><button type="button" class="chip" data-tag="事業承継" aria-pressed="false">事業承継</button><button type="button" class="chip" data-tag="その他" aria-pressed="false">その他</button></div>
+      <div class="chips" role="group" aria-label="目的で絞り込む"><button type="button" class="chip" data-aud="business" data-tag="創業" aria-pressed="false">創業</button><button type="button" class="chip" data-aud="business" data-tag="販路開拓" aria-pressed="false">販路開拓</button><button type="button" class="chip" data-aud="business" data-tag="設備投資" aria-pressed="false">設備投資</button><button type="button" class="chip" data-aud="business" data-tag="IT・デジタル" aria-pressed="false">IT・デジタル</button><button type="button" class="chip" data-aud="business" data-tag="人材" aria-pressed="false">人材</button><button type="button" class="chip" data-aud="business" data-tag="飲食・食品" aria-pressed="false">飲食・食品</button><button type="button" class="chip" data-aud="business" data-tag="海外" aria-pressed="false">海外</button><button type="button" class="chip" data-aud="business" data-tag="環境・省エネ" aria-pressed="false">環境・省エネ</button><button type="button" class="chip" data-aud="business" data-tag="防災" aria-pressed="false">防災</button><button type="button" class="chip" data-aud="business" data-tag="事業承継" aria-pressed="false">事業承継</button><button type="button" class="chip" data-aud="business" data-tag="その他" aria-pressed="false">その他</button><button type="button" class="chip" data-aud="life" data-tag="子育て" aria-pressed="false">子育て</button><button type="button" class="chip" data-aud="life" data-tag="住まい" aria-pressed="false">住まい</button><button type="button" class="chip" data-aud="life" data-tag="省エネ・太陽光" aria-pressed="false">省エネ・太陽光</button><button type="button" class="chip" data-aud="life" data-tag="学び・就職" aria-pressed="false">学び・就職</button></div>
     </div>
     <div class="row">
       <label class="toggle"><input type="checkbox" id="show-paused" checked> 受付停止中も表示する</label>
@@ -133,7 +143,7 @@ footer p { margin: 0 0 6px; }
   <div class="wrap">
     <p class="result" id="result"></p>
     <div class="grid" id="grid">
-<article class="card"
+<article class="card" data-aud="business"
   data-area="全国" data-tags="創業,販路開拓"
   data-deadline="2026-12-15" data-max="2000000"
   data-status="open" data-text="小規模事業者持続化補助金〈創業型〉第4回創業1年以内の小規模事業者が、チラシ・Webサイト・店舗改装などの販路開拓に使える国の補助金。">
@@ -144,13 +154,14 @@ footer p { margin: 0 0 6px; }
   <h3><a href="https://www.jgrants-portal.go.jp/subsidy/a0WfQ000003kEuHUAU" target="_blank" rel="noopener">小規模事業者持続化補助金〈創業型〉第4回</a></h3>
   <p class="summary">創業1年以内の小規模事業者が、チラシ・Webサイト・店舗改装などの販路開拓に使える国の補助金。</p>
   <dl class="facts">
+    
     <div><dt>締切</dt><dd>12/15(火) 17:00</dd></div>
     <div><dt>上限額</dt><dd>200万円（インボイス特例で＋50万円）</dd></div>
     <div><dt>補助率</dt><dd>2/3</dd></div>
   </dl>
   <div class="tags"><span class="tag">創業</span><span class="tag">販路開拓</span></div>
 </article>
-<article class="card"
+<article class="card" data-aud="business"
   data-area="全国" data-tags="海外"
   data-deadline="2026-12-21" data-max="3000000"
   data-status="open" data-text="INPIT外国出願補助金（令和9年度・第1回）中小企業が海外で特許・意匠・商標などの権利をとる費用を補助。1社1申請。">
@@ -161,13 +172,14 @@ footer p { margin: 0 0 6px; }
   <h3><a href="https://www.jgrants-portal.go.jp/subsidy/a0WfQ000003xRGzUAM" target="_blank" rel="noopener">INPIT外国出願補助金（令和9年度・第1回）</a></h3>
   <p class="summary">中小企業が海外で特許・意匠・商標などの権利をとる費用を補助。1社1申請。</p>
   <dl class="facts">
+    
     <div><dt>締切</dt><dd>12/21(月) 17:00</dd></div>
     <div><dt>上限額</dt><dd>300万円</dd></div>
     <div><dt>補助率</dt><dd>1/2</dd></div>
   </dl>
   <div class="tags"><span class="tag">海外</span></div>
 </article>
-<article class="card"
+<article class="card" data-aud="business"
   data-area="宗像市" data-tags="販路開拓,設備投資,人材"
   data-deadline="2026-12-25" data-max="500000"
   data-status="open" data-text="宗像市がんばる中小企業者応援補助金宗像市内で1年以上営業する中小事業者の、新事業・販路開拓・省力化・人材対策を補助。">
@@ -178,13 +190,14 @@ footer p { margin: 0 0 6px; }
   <h3><a href="https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDddbMAD" target="_blank" rel="noopener">宗像市がんばる中小企業者応援補助金</a></h3>
   <p class="summary">宗像市内で1年以上営業する中小事業者の、新事業・販路開拓・省力化・人材対策を補助。</p>
   <dl class="facts">
+    
     <div><dt>締切</dt><dd>12/25(金) 11:00</dd></div>
     <div><dt>上限額</dt><dd>50万円（経営革新計画の承認で100万円）</dd></div>
     <div><dt>補助率</dt><dd>1/2（市内業者への発注分は2/3）</dd></div>
   </dl>
   <div class="tags"><span class="tag">販路開拓</span><span class="tag">設備投資</span><span class="tag">人材</span></div>
 </article>
-<article class="card"
+<article class="card" data-aud="business"
   data-area="宗像市" data-tags="創業"
   data-deadline="2026-12-25" data-max="300000"
   data-status="open" data-text="宗像市創業応援補助金（“宗業”者応援補助金）宗像市内で創業予定、または創業1年未満の人が対象。特定創業支援等事業の証明書が必要。">
@@ -195,13 +208,14 @@ footer p { margin: 0 0 6px; }
   <h3><a href="https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDddaMAD" target="_blank" rel="noopener">宗像市創業応援補助金（“宗業”者応援補助金）</a></h3>
   <p class="summary">宗像市内で創業予定、または創業1年未満の人が対象。特定創業支援等事業の証明書が必要。</p>
   <dl class="facts">
+    
     <div><dt>締切</dt><dd>12/25(金) 11:00</dd></div>
     <div><dt>上限額</dt><dd>30万円（SDGs推進枠は40万円）</dd></div>
     <div><dt>補助率</dt><dd>1/2</dd></div>
   </dl>
   <div class="tags"><span class="tag">創業</span></div>
 </article>
-<article class="card"
+<article class="card" data-aud="business"
   data-area="宗像市" data-tags="飲食・食品"
   data-deadline="2026-12-25" data-max="200000"
   data-status="open" data-text="食のまち宗像推進補助金宗像の食材を使った特産品の開発・改良・パッケージ変更や、食のイベントを補助。">
@@ -212,13 +226,14 @@ footer p { margin: 0 0 6px; }
   <h3><a href="https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDddZMAT" target="_blank" rel="noopener">食のまち宗像推進補助金</a></h3>
   <p class="summary">宗像の食材を使った特産品の開発・改良・パッケージ変更や、食のイベントを補助。</p>
   <dl class="facts">
+    
     <div><dt>締切</dt><dd>12/25(金) 11:00</dd></div>
     <div><dt>上限額</dt><dd>20万円</dd></div>
     <div><dt>補助率</dt><dd>1/2</dd></div>
   </dl>
   <div class="tags"><span class="tag">飲食・食品</span></div>
 </article>
-<article class="card"
+<article class="card" data-aud="business"
   data-area="久留米市" data-tags="設備投資"
   data-deadline="2026-12-28" data-max="5000000"
   data-status="open" data-text="久留米市中小企業先端設備等導入支援補助金先端設備等導入計画の認定を受け、賃上げを表明した中小企業の設備投資を補助。">
@@ -229,13 +244,14 @@ footer p { margin: 0 0 6px; }
   <h3><a href="https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDbPLMA1" target="_blank" rel="noopener">久留米市中小企業先端設備等導入支援補助金</a></h3>
   <p class="summary">先端設備等導入計画の認定を受け、賃上げを表明した中小企業の設備投資を補助。</p>
   <dl class="facts">
+    
     <div><dt>締切</dt><dd>12/28(月) 17:00</dd></div>
     <div><dt>上限額</dt><dd>500万円</dd></div>
     <div><dt>補助率</dt><dd>1/2</dd></div>
   </dl>
   <div class="tags"><span class="tag">設備投資</span></div>
 </article>
-<article class="card"
+<article class="card" data-aud="business"
   data-area="久留米市" data-tags="IT・デジタル"
   data-deadline="2026-12-28" data-max="200000"
   data-status="open" data-text="久留米市小規模事業者デジタル化支援補助金クラウドサービスやPOSレジなどの導入を補助。市のDX促進診断を事前に受けていることが条件。">
@@ -246,13 +262,14 @@ footer p { margin: 0 0 6px; }
   <h3><a href="https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDbpCMAT" target="_blank" rel="noopener">久留米市小規模事業者デジタル化支援補助金</a></h3>
   <p class="summary">クラウドサービスやPOSレジなどの導入を補助。市のDX促進診断を事前に受けていることが条件。</p>
   <dl class="facts">
+    
     <div><dt>締切</dt><dd>12/28(月) 17:15</dd></div>
     <div><dt>上限額</dt><dd>20万円</dd></div>
     <div><dt>補助率</dt><dd>1/2</dd></div>
   </dl>
   <div class="tags"><span class="tag">IT・デジタル</span></div>
 </article>
-<article class="card"
+<article class="card" data-aud="business"
   data-area="久留米市" data-tags="飲食・食品,創業"
   data-deadline="2026-12-28" data-max="300000"
   data-status="open" data-text="久留米市キッチンカー導入事業費補助金キッチンカーの車両購入（中古可）・改造・設備の費用を補助。リース車両は対象外。">
@@ -263,13 +280,14 @@ footer p { margin: 0 0 6px; }
   <h3><a href="https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYTvMAP" target="_blank" rel="noopener">久留米市キッチンカー導入事業費補助金</a></h3>
   <p class="summary">キッチンカーの車両購入（中古可）・改造・設備の費用を補助。リース車両は対象外。</p>
   <dl class="facts">
+    
     <div><dt>締切</dt><dd>12/28(月) 17:15</dd></div>
     <div><dt>上限額</dt><dd>30万円</dd></div>
     <div><dt>補助率</dt><dd>1/2</dd></div>
   </dl>
   <div class="tags"><span class="tag">飲食・食品</span><span class="tag">創業</span></div>
 </article>
-<article class="card"
+<article class="card" data-aud="business"
   data-area="久留米市" data-tags="防災"
   data-deadline="2026-12-28" data-max="500000"
   data-status="open" data-text="久留米市中小企業止水板等設置事業費補助金店舗・事務所・工場の止水板設置など、浸水対策工事を補助。">
@@ -280,13 +298,14 @@ footer p { margin: 0 0 6px; }
   <h3><a href="https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYZ7MAP" target="_blank" rel="noopener">久留米市中小企業止水板等設置事業費補助金</a></h3>
   <p class="summary">店舗・事務所・工場の止水板設置など、浸水対策工事を補助。</p>
   <dl class="facts">
+    
     <div><dt>締切</dt><dd>12/28(月)</dd></div>
     <div><dt>上限額</dt><dd>50万円</dd></div>
     <div><dt>補助率</dt><dd>1/2</dd></div>
   </dl>
   <div class="tags"><span class="tag">防災</span></div>
 </article>
-<article class="card"
+<article class="card" data-aud="business"
   data-area="福岡県" data-tags="人材"
   data-deadline="2026-12-28" data-max="500000"
   data-status="open" data-text="福岡県 奨学金返還助成による中小企業人材確保支援事業補助金社員の奨学金返還を支援する県内中小企業に、その費用の半分を補助。">
@@ -297,13 +316,14 @@ footer p { margin: 0 0 6px; }
   <h3><a href="https://www.pref.fukuoka.lg.jp/contents/shogakukin-henkan-shien.html" target="_blank" rel="noopener">福岡県 奨学金返還助成による中小企業人材確保支援事業補助金</a></h3>
   <p class="summary">社員の奨学金返還を支援する県内中小企業に、その費用の半分を補助。</p>
   <dl class="facts">
+    
     <div><dt>締切</dt><dd>12/28(月) 必着</dd></div>
     <div><dt>上限額</dt><dd>50万円</dd></div>
     <div><dt>補助率</dt><dd>1/2</dd></div>
   </dl>
   <div class="tags"><span class="tag">人材</span></div>
 </article>
-<article class="card"
+<article class="card" data-aud="business"
   data-area="福岡県" data-tags="事業承継"
   data-deadline="2026-12-28" data-max="500000"
   data-status="open" data-text="福岡県 中小企業のM&amp;Aによる事業承継支援補助金事業承継・引継ぎ支援センターの支援を受けたM&amp;Aの仲介手数料などを補助。">
@@ -314,13 +334,50 @@ footer p { margin: 0 0 6px; }
   <h3><a href="https://www.pref.fukuoka.lg.jp/contents/syoukeishien-ma-hojo.html" target="_blank" rel="noopener">福岡県 中小企業のM&amp;Aによる事業承継支援補助金</a></h3>
   <p class="summary">事業承継・引継ぎ支援センターの支援を受けたM&amp;Aの仲介手数料などを補助。</p>
   <dl class="facts">
+    
     <div><dt>締切</dt><dd>12/28(月) 必着・最終締切</dd></div>
     <div><dt>上限額</dt><dd>50万円</dd></div>
     <div><dt>補助率</dt><dd>1/2（小規模事業者は2/3）</dd></div>
   </dl>
   <div class="tags"><span class="tag">事業承継</span></div>
 </article>
-<article class="card"
+<article class="card" data-aud="life"
+  data-area="福岡市" data-tags="省エネ・太陽光"
+  data-deadline="2027-01-29" data-max="30000"
+  data-status="open" data-text="省エネ家電買い換え促進事業（エアコン・冷蔵庫）市内の実店舗で省エネ基準を満たすエアコン・冷蔵庫に買い換えると、購入金額の3分の1（各3万円まで）が補助されます。">
+  <div class="card-head">
+    <span class="badge" data-badge></span>
+    <span class="area">福岡市</span>
+  </div>
+  <h3><a href="https://www.city.fukuoka.lg.jp/kankyo/s-suishin/hp/syoenekaden2026.html" target="_blank" rel="noopener">省エネ家電買い換え促進事業（エアコン・冷蔵庫）</a></h3>
+  <p class="summary">市内の実店舗で省エネ基準を満たすエアコン・冷蔵庫に買い換えると、購入金額の3分の1（各3万円まで）が補助されます。</p>
+  <dl class="facts">
+    <div><dt>対象</dt><dd>福岡市内に住み、市内の自宅に設置する世帯</dd></div>
+    <div><dt>締切</dt><dd>2027/1/29(金) 必着・先着順（予算に達したら終了）</dd></div>
+    <div><dt>上限額</dt><dd>エアコン・冷蔵庫それぞれ3万円</dd></div>
+    <div><dt>補助率</dt><dd>購入金額の1/3</dd></div>
+  </dl>
+  <div class="tags"><span class="tag">省エネ・太陽光</span></div>
+</article>
+<article class="card" data-aud="life"
+  data-area="福岡市" data-tags="省エネ・太陽光,住まい"
+  data-deadline="2027-01-29" data-max="0"
+  data-status="open" data-text="住宅用エネルギーシステム導入支援事業（蓄電池・エコキュート・燃料電池など）家庭用燃料電池の導入、または太陽光発電・HEMSとあわせて入れる蓄電池・V2H・エコキュートなどの費用の一部が補助されます。">
+  <div class="card-head">
+    <span class="badge" data-badge></span>
+    <span class="area">福岡市</span>
+  </div>
+  <h3><a href="https://www.city.fukuoka.lg.jp/kankyo/j-suishin/hp/energy-system_reiwa.html" target="_blank" rel="noopener">住宅用エネルギーシステム導入支援事業（蓄電池・エコキュート・燃料電池など）</a></h3>
+  <p class="summary">家庭用燃料電池の導入、または太陽光発電・HEMSとあわせて入れる蓄電池・V2H・エコキュートなどの費用の一部が補助されます。</p>
+  <dl class="facts">
+    <div><dt>対象</dt><dd>市内の住宅に設備を導入する人</dd></div>
+    <div><dt>締切</dt><dd>2027/1/29(金) 予算に達したら終了（11/26時点で残り約1,000万円）</dd></div>
+    <div><dt>上限額</dt><dd>設備ごとに異なる（要確認）</dd></div>
+    
+  </dl>
+  <div class="tags"><span class="tag">省エネ・太陽光</span><span class="tag">住まい</span></div>
+</article>
+<article class="card" data-aud="business"
   data-area="福岡県" data-tags="販路開拓"
   data-deadline="2027-01-31" data-max="312500"
   data-status="open" data-text="福岡県 小規模事業者の稼ぐ力強化支援補助金（持続化補助金の上乗せ）国の持続化補助金〈一般型・通常枠〉第18・19回で採択・額確定した小規模事業者への県の上乗せ。">
@@ -331,13 +388,14 @@ footer p { margin: 0 0 6px; }
   <h3><a href="https://www.pref.fukuoka.lg.jp/contents/syoukibojigyousya-kasegutikarakyouka-hojyokinn.html" target="_blank" rel="noopener">福岡県 小規模事業者の稼ぐ力強化支援補助金（持続化補助金の上乗せ）</a></h3>
   <p class="summary">国の持続化補助金〈一般型・通常枠〉第18・19回で採択・額確定した小規模事業者への県の上乗せ。</p>
   <dl class="facts">
+    
     <div><dt>締切</dt><dd>2027/1/31(日)</dd></div>
     <div><dt>上限額</dt><dd>6.25万〜31.25万円</dd></div>
     <div><dt>補助率</dt><dd>国の補助対象経費の1/12</dd></div>
   </dl>
   <div class="tags"><span class="tag">販路開拓</span></div>
 </article>
-<article class="card"
+<article class="card" data-aud="business"
   data-area="福岡県" data-tags="人材"
   data-deadline="2027-02-10" data-max="500000"
   data-status="open" data-text="福岡県 トラック運転手確保対策助成事業中小トラック運送事業者の職場環境整備やドライバー確保の取り組みを補助。">
@@ -348,13 +406,14 @@ footer p { margin: 0 0 6px; }
   <h3><a href="https://www.pref.fukuoka.lg.jp/contents/torakkuuntensyu-hojo.html" target="_blank" rel="noopener">福岡県 トラック運転手確保対策助成事業</a></h3>
   <p class="summary">中小トラック運送事業者の職場環境整備やドライバー確保の取り組みを補助。</p>
   <dl class="facts">
+    
     <div><dt>締切</dt><dd>2027/2/10(水) 先着順</dd></div>
     <div><dt>上限額</dt><dd>50万円</dd></div>
     <div><dt>補助率</dt><dd>1/2</dd></div>
   </dl>
   <div class="tags"><span class="tag">人材</span></div>
 </article>
-<article class="card"
+<article class="card" data-aud="business"
   data-area="飯塚市" data-tags="人材"
   data-deadline="2027-02-28" data-max="150000"
   data-status="open" data-text="飯塚市 外国人材受入環境整備事業費補助金外国人材を雇用する事業者の、就業・生活環境の整備や地域交流の費用を補助。">
@@ -365,13 +424,14 @@ footer p { margin: 0 0 6px; }
   <h3><a href="https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDXk9MAH" target="_blank" rel="noopener">飯塚市 外国人材受入環境整備事業費補助金</a></h3>
   <p class="summary">外国人材を雇用する事業者の、就業・生活環境の整備や地域交流の費用を補助。</p>
   <dl class="facts">
+    
     <div><dt>締切</dt><dd>2027/2/28(日) 17:15</dd></div>
     <div><dt>上限額</dt><dd>15万円</dd></div>
     <div><dt>補助率</dt><dd>2/3</dd></div>
   </dl>
   <div class="tags"><span class="tag">人材</span></div>
 </article>
-<article class="card"
+<article class="card" data-aud="business"
   data-area="飯塚市" data-tags="海外,販路開拓"
   data-deadline="2027-03-31" data-max="100000"
   data-status="open" data-text="飯塚市 海外展開支援事業費補助金海外での展示会出展、翻訳、渡航などの費用を補助。">
@@ -382,13 +442,14 @@ footer p { margin: 0 0 6px; }
   <h3><a href="https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDXk8MAH" target="_blank" rel="noopener">飯塚市 海外展開支援事業費補助金</a></h3>
   <p class="summary">海外での展示会出展、翻訳、渡航などの費用を補助。</p>
   <dl class="facts">
+    
     <div><dt>締切</dt><dd>2027/3/31(水)</dd></div>
     <div><dt>上限額</dt><dd>累計10万円</dd></div>
     <div><dt>補助率</dt><dd>1/2（公的支援機関の活用は最大全額）</dd></div>
   </dl>
   <div class="tags"><span class="tag">海外</span><span class="tag">販路開拓</span></div>
 </article>
-<article class="card"
+<article class="card" data-aud="business"
   data-area="古賀市" data-tags="環境・省エネ,IT・デジタル"
   data-deadline="2027-03-31" data-max="150000"
   data-status="open" data-text="古賀市 温室効果ガス排出量可視化システム導入費補助金自社のCO2排出量を算定するシステムの導入・利用料を補助。">
@@ -399,13 +460,14 @@ footer p { margin: 0 0 6px; }
   <h3><a href="https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYfwMAH" target="_blank" rel="noopener">古賀市 温室効果ガス排出量可視化システム導入費補助金</a></h3>
   <p class="summary">自社のCO2排出量を算定するシステムの導入・利用料を補助。</p>
   <dl class="facts">
+    
     <div><dt>締切</dt><dd>2027/3/31(水)</dd></div>
     <div><dt>上限額</dt><dd>15万円</dd></div>
     <div><dt>補助率</dt><dd>1/2</dd></div>
   </dl>
   <div class="tags"><span class="tag">環境・省エネ</span><span class="tag">IT・デジタル</span></div>
 </article>
-<article class="card"
+<article class="card" data-aud="business"
   data-area="小郡市" data-tags="設備投資"
   data-deadline="2027-03-31" data-max="0"
   data-status="open" data-text="小郡市 企業立地優遇制度製造業やIT・デザイン業などが市内に事業所を新設・増設する場合の優遇制度。">
@@ -416,13 +478,14 @@ footer p { margin: 0 0 6px; }
   <h3><a href="https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDeTAMA1" target="_blank" rel="noopener">小郡市 企業立地優遇制度</a></h3>
   <p class="summary">製造業やIT・デザイン業などが市内に事業所を新設・増設する場合の優遇制度。</p>
   <dl class="facts">
+    
     <div><dt>締切</dt><dd>2027/3/31(水)</dd></div>
     <div><dt>上限額</dt><dd>固定資産税の免除・奨励金（要確認）</dd></div>
     
   </dl>
   <div class="tags"><span class="tag">設備投資</span></div>
 </article>
-<article class="card"
+<article class="card" data-aud="business"
   data-area="福岡市" data-tags="環境・省エネ"
   data-deadline="2027-03-31" data-max="30000000"
   data-status="open" data-text="福岡市 グリーンビル促進事業天神・博多駅周辺など都心部のビルの緑化工事を補助。工事前の事前相談が必須。">
@@ -433,13 +496,32 @@ footer p { margin: 0 0 6px; }
   <h3><a href="https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYCnMAP" target="_blank" rel="noopener">福岡市 グリーンビル促進事業</a></h3>
   <p class="summary">天神・博多駅周辺など都心部のビルの緑化工事を補助。工事前の事前相談が必須。</p>
   <dl class="facts">
+    
     <div><dt>締切</dt><dd>2027/3/31(水)</dd></div>
     <div><dt>上限額</dt><dd>3,000万円</dd></div>
     <div><dt>補助率</dt><dd>1/2</dd></div>
   </dl>
   <div class="tags"><span class="tag">環境・省エネ</span></div>
 </article>
-<article class="card"
+<article class="card" data-aud="life"
+  data-area="福岡県" data-tags="子育て,学び・就職"
+  data-deadline="2027-03-31" data-max="53000"
+  data-status="open" data-text="経済的にお困りの世帯のこどもの大学等受験料助成児童扶養手当の受給世帯や住民税非課税世帯で、県の進学支援事業に登録しているこどもの大学等の受験料が助成されます。">
+  <div class="card-head">
+    <span class="badge" data-badge></span>
+    <span class="area">福岡県</span>
+  </div>
+  <h3><a href="https://www.pref.fukuoka.lg.jp/contents/daigakutou-jyukenryo.html" target="_blank" rel="noopener">経済的にお困りの世帯のこどもの大学等受験料助成</a></h3>
+  <p class="summary">児童扶養手当の受給世帯や住民税非課税世帯で、県の進学支援事業に登録しているこどもの大学等の受験料が助成されます。</p>
+  <dl class="facts">
+    <div><dt>対象</dt><dd>県内の町村に住む20歳未満の受験生（市に住む人は対象外）</dd></div>
+    <div><dt>締切</dt><dd>2027/3/31(水)</dd></div>
+    <div><dt>上限額</dt><dd>入試5.3万円・模試8千円（1人あたり）</dd></div>
+    
+  </dl>
+  <div class="tags"><span class="tag">子育て</span><span class="tag">学び・就職</span></div>
+</article>
+<article class="card" data-aud="business"
   data-area="福岡市" data-tags="その他"
   data-deadline="" data-max="100000"
   data-status="open" data-text="福岡市 高度化促進補助金（組織化）市内の中小企業が協同組合などを設立する費用の一部を助成。">
@@ -450,13 +532,14 @@ footer p { margin: 0 0 6px; }
   <h3><a href="https://www.city.fukuoka.lg.jp/keizai/keieishien/business/kumiai.html" target="_blank" rel="noopener">福岡市 高度化促進補助金（組織化）</a></h3>
   <p class="summary">市内の中小企業が協同組合などを設立する費用の一部を助成。</p>
   <dl class="facts">
+    
     <div><dt>締切</dt><dd>随時（組合の設立登記前）</dd></div>
     <div><dt>上限額</dt><dd>10万円＋組合員数×500円</dd></div>
     
   </dl>
   <div class="tags"><span class="tag">その他</span></div>
 </article>
-<article class="card"
+<article class="card" data-aud="business"
   data-area="福岡市" data-tags="人材"
   data-deadline="" data-max="500000"
   data-status="open" data-text="福岡市 中小企業奨学金返還支援事業補助金社員の奨学金返還を支援する市内中小企業に、企業負担の半分を補助。">
@@ -467,13 +550,104 @@ footer p { margin: 0 0 6px; }
   <h3><a href="https://www.city.fukuoka.lg.jp/keizai/keieishien/life/fukuoka_shogakukinhenkan_support.html" target="_blank" rel="noopener">福岡市 中小企業奨学金返還支援事業補助金</a></h3>
   <p class="summary">社員の奨学金返還を支援する市内中小企業に、企業負担の半分を補助。</p>
   <dl class="facts">
+    
     <div><dt>締切</dt><dd>要確認</dd></div>
     <div><dt>上限額</dt><dd>1年度あたり50万円</dd></div>
     <div><dt>補助率</dt><dd>1/2</dd></div>
   </dl>
   <div class="tags"><span class="tag">人材</span></div>
 </article>
-<article class="card is-paused"
+<article class="card" data-aud="life"
+  data-area="福岡市" data-tags="省エネ・太陽光"
+  data-deadline="" data-max="0"
+  data-status="open" data-text="ECOチャレンジ応援事業（エコな行動で交通系ICポイント）電気・ガスの節約や省エネ家電の購入などのエコな行動を報告すると、はやかけん・nimoca・SUGOCAのポイントがもらえます。">
+  <div class="card-head">
+    <span class="badge" data-badge></span>
+    <span class="area">福岡市</span>
+  </div>
+  <h3><a href="https://www.city.fukuoka.lg.jp/kankyo/s-suishin/hp/ecochallenge2026.html" target="_blank" rel="noopener">ECOチャレンジ応援事業（エコな行動で交通系ICポイント）</a></h3>
+  <p class="summary">電気・ガスの節約や省エネ家電の購入などのエコな行動を報告すると、はやかけん・nimoca・SUGOCAのポイントがもらえます。</p>
+  <dl class="facts">
+    <div><dt>対象</dt><dd>福岡市・大野城市・宗像市など11市町の住民</dd></div>
+    <div><dt>締切</dt><dd>要確認</dd></div>
+    <div><dt>上限額</dt><dd>交通系ICカードのポイント（要確認）</dd></div>
+    
+  </dl>
+  <div class="tags"><span class="tag">省エネ・太陽光</span></div>
+</article>
+<article class="card" data-aud="life"
+  data-area="福岡市" data-tags="住まい"
+  data-deadline="" data-max="0"
+  data-status="open" data-text="空き家活用補助金（市街化調整区域の定住化促進）市街化調整区域の空き家に住む・貸す場合に、改修工事費や家財道具の撤去費の一部が助成されます。">
+  <div class="card-head">
+    <span class="badge" data-badge></span>
+    <span class="area">福岡市</span>
+  </div>
+  <h3><a href="https://www.city.fukuoka.lg.jp/jutaku-toshi/chiikikeikaku/life/akiyakatsuyou.html" target="_blank" rel="noopener">空き家活用補助金（市街化調整区域の定住化促進）</a></h3>
+  <p class="summary">市街化調整区域の空き家に住む・貸す場合に、改修工事費や家財道具の撤去費の一部が助成されます。</p>
+  <dl class="facts">
+    <div><dt>対象</dt><dd>市外などから市街化調整区域の空き家に移り住む人、その空き家を貸す人</dd></div>
+    <div><dt>締切</dt><dd>随時（予算に達したら終了）</dd></div>
+    <div><dt>上限額</dt><dd>要確認</dd></div>
+    
+  </dl>
+  <div class="tags"><span class="tag">住まい</span></div>
+</article>
+<article class="card" data-aud="life"
+  data-area="福岡市" data-tags="住まい"
+  data-deadline="" data-max="204000"
+  data-status="open" data-text="建築物の耐震診断費補助（旧耐震の住宅など）旧耐震基準の住宅などの耐震診断費の3分の2が補助されます。令和8年度から対象がすべての建物に広がりました。">
+  <div class="card-head">
+    <span class="badge" data-badge></span>
+    <span class="area">福岡市</span>
+  </div>
+  <h3><a href="https://www.city.fukuoka.lg.jp/jutaku-toshi/bid_safe/life/0001878.html" target="_blank" rel="noopener">建築物の耐震診断費補助（旧耐震の住宅など）</a></h3>
+  <p class="summary">旧耐震基準の住宅などの耐震診断費の3分の2が補助されます。令和8年度から対象がすべての建物に広がりました。</p>
+  <dl class="facts">
+    <div><dt>対象</dt><dd>昭和56年5月31日以前に着工した建物の所有者</dd></div>
+    <div><dt>締切</dt><dd>要確認（事前相談が必要）</dd></div>
+    <div><dt>上限額</dt><dd>戸建ては詳細診断20.4万円・簡易診断4.72万円</dd></div>
+    <div><dt>補助率</dt><dd>2/3</dd></div>
+  </dl>
+  <div class="tags"><span class="tag">住まい</span></div>
+</article>
+<article class="card" data-aud="life"
+  data-area="福岡市" data-tags="住まい"
+  data-deadline="" data-max="0"
+  data-status="open" data-text="ブロック塀等除却費補助道路に面した高さ1m以上の危険なブロック塀などを取り壊す費用の一部が補助されます。">
+  <div class="card-head">
+    <span class="badge" data-badge></span>
+    <span class="area">福岡市</span>
+  </div>
+  <h3><a href="https://www.city.fukuoka.lg.jp/jutaku-toshi/bid_safe/life/3609.html" target="_blank" rel="noopener">ブロック塀等除却費補助</a></h3>
+  <p class="summary">道路に面した高さ1m以上の危険なブロック塀などを取り壊す費用の一部が補助されます。</p>
+  <dl class="facts">
+    <div><dt>対象</dt><dd>道路に面した危険なブロック塀の所有者</dd></div>
+    <div><dt>締切</dt><dd>要確認（工事契約の前に申請が必要）</dd></div>
+    <div><dt>上限額</dt><dd>要確認（令和8年度に引き上げ）</dd></div>
+    
+  </dl>
+  <div class="tags"><span class="tag">住まい</span></div>
+</article>
+<article class="card" data-aud="life"
+  data-area="福岡県" data-tags="子育て"
+  data-deadline="" data-max="0"
+  data-status="open" data-text="物価高対応 福岡県子育て応援金国の物価高対応子育て応援手当を県内の市町村から受け取った保護者に、県からも応援金が支給されます。通知が届かない場合はコールセンターへ。">
+  <div class="card-head">
+    <span class="badge" data-badge></span>
+    <span class="area">福岡県</span>
+  </div>
+  <h3><a href="https://www.pref.fukuoka.lg.jp/contents/fukuoka-kosodate-ouenkin.html" target="_blank" rel="noopener">物価高対応 福岡県子育て応援金</a></h3>
+  <p class="summary">国の物価高対応子育て応援手当を県内の市町村から受け取った保護者に、県からも応援金が支給されます。通知が届かない場合はコールセンターへ。</p>
+  <dl class="facts">
+    <div><dt>対象</dt><dd>県内在住の0〜18歳のこどもの保護者</dd></div>
+    <div><dt>締切</dt><dd>原則手続き不要（県外から転入した人などは要確認）</dd></div>
+    <div><dt>上限額</dt><dd>要確認</dd></div>
+    
+  </dl>
+  <div class="tags"><span class="tag">子育て</span></div>
+</article>
+<article class="card is-paused" data-aud="business"
   data-area="福岡市" data-tags="創業"
   data-deadline="" data-max="0"
   data-status="paused" data-text="福岡市 新規創業促進補助金受付停止中。整理番号を取得すると、追加枠が確保された場合に2月上旬から案内される予定。">
@@ -484,6 +658,7 @@ footer p { margin: 0 0 6px; }
   <h3><a href="https://www.city.fukuoka.lg.jp/keizai/r-support/business/tokutei-sougyou-sientoujigyou_08.html" target="_blank" rel="noopener">福岡市 新規創業促進補助金</a></h3>
   <p class="summary">受付停止中。整理番号を取得すると、追加枠が確保された場合に2月上旬から案内される予定。</p>
   <dl class="facts">
+    
     <div><dt>締切</dt><dd>予算上限で受付停止中</dd></div>
     <div><dt>上限額</dt><dd>登録免許税の残り半額相当</dd></div>
     
@@ -494,7 +669,7 @@ footer p { margin: 0 0 6px; }
     <p class="empty" id="empty">条件に合う補助金がありません。条件をゆるめてみてください。</p>
 
     <section class="cta">
-      <p><strong>どれが自分に使えるか、毎週かんたんに解説しています。</strong><br>
+      <p><strong>事業者向けの補助金は、どれが使えるか毎週 note で解説しています。</strong><br>
       新着・締切間近・受付再開の情報を、今週のポイントとあわせてお届けします。</p>
       <a class="cta-btn" href="https://note.com/fuk_otoku" target="_blank" rel="noopener">note で今週号を読む</a>
     </section>
@@ -505,6 +680,7 @@ footer p { margin: 0 0 6px; }
   <div class="wrap">
     <p>掲載内容は jGrants（デジタル庁）、福岡市・福岡県の公開情報をもとに要約したものです。申請前に必ず公式の募集要項をご確認ください。</p>
     <p>締切や受付状況は予告なく変わることがあります。予算に達して早く終了する制度もあります。</p>
+    <p>くらし向けは、申し込みが必要で期間や予算枠のある制度を中心に載せています。児童手当などずっと続く制度は、お住まいの市区町村の窓口・公式ページでご確認ください。</p>
   </div>
 </footer>
 
@@ -517,13 +693,16 @@ footer p { margin: 0 0 6px; }
   const sort = document.getElementById('sort');
   const showPaused = document.getElementById('show-paused');
   const chips = [...document.querySelectorAll('.chip')];
+  const tabs = [...document.querySelectorAll('.tab')];
+  let audSel = location.hash === '#kurashi' ? 'life' : 'business';
   const result = document.getElementById('result');
   const empty = document.getElementById('empty');
   const DAY = 86400000;
   const today = new Date(); today.setHours(0, 0, 0, 0);
 
   // 残り日数のバッジ。締切を過ぎたものは隠す
-  let hot = 0;
+  const hotN = { business: 0, life: 0 };
+  const openN = { business: 0, life: 0 };
   for (const c of cards) {
     const d = c.dataset.deadline;
     if (!d || c.dataset.status === 'paused') continue;
@@ -531,9 +710,18 @@ footer p { margin: 0 0 6px; }
     if (left < 0) { c.dataset.expired = '1'; continue; }
     const badge = c.querySelector('[data-badge]');
     badge.textContent = left === 0 ? '今日締切' : `あと${left}日`;
-    if (left <= 14) { c.classList.add('is-hot'); hot++; }
+    if (left <= 14) { c.classList.add('is-hot'); hotN[c.dataset.aud]++; }
   }
-  document.getElementById('hot-count').textContent = hot;
+  for (const c of cards) if (!c.dataset.expired && c.dataset.status !== 'paused') openN[c.dataset.aud]++;
+  tabs.forEach(t => t.querySelector('.tab-n').textContent = openN[t.dataset.aud]);
+
+  tabs.forEach(t => t.addEventListener('click', () => {
+    audSel = t.dataset.aud;
+    selected.clear();
+    chips.forEach(ch => ch.setAttribute('aria-pressed', 'false'));
+    history.replaceState(null, '', audSel === 'life' ? '#kurashi' : location.pathname);
+    apply();
+  }));
 
   const selected = new Set();
   chips.forEach(ch => ch.addEventListener('click', () => {
@@ -548,9 +736,13 @@ footer p { margin: 0 0 6px; }
     const kw = q.value.trim().toLowerCase();
     const a = area.value;
     let shown = 0;
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.aud === audSel));
+    chips.forEach(ch => ch.hidden = ch.dataset.aud !== audSel);
+    document.getElementById('open-count').textContent = openN[audSel];
+    document.getElementById('hot-count').textContent = hotN[audSel];
     for (const c of cards) {
       const tags = c.dataset.tags.split(',');
-      const ok = !c.dataset.expired
+      const ok = !c.dataset.expired && c.dataset.aud === audSel
         && (!kw || c.dataset.text.toLowerCase().includes(kw))
         && (!a || c.dataset.area === a)
         && (!selected.size || tags.some(t => selected.has(t)))
