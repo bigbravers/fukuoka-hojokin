@@ -31,7 +31,9 @@ h1 { font-size: clamp(24px, 5vw, 34px); line-height: 1.35; margin: 6px 0 12px; }
 .stats { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: var(--muted); }
 .stats strong { color: var(--text); font-size: 20px; margin-right: 2px; }
 
-.tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+.tabs { display: flex; gap: 6px; }
+/* 切り替えタブはスマホでも常に画面の上に残す（下まで読んでも事業者向け⇔くらし向けを切り替えられるように） */
+.tabbar { position: sticky; top: 0; z-index: 6; background: var(--bg); padding: 10px 0 8px; }
 .tab {
   font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; flex: 1 1 0; max-width: 220px;
   border: 1px solid var(--line); background: var(--surface); color: var(--muted);
@@ -39,8 +41,8 @@ h1 { font-size: clamp(24px, 5vw, 34px); line-height: 1.35; margin: 6px 0 12px; }
 }
 .tab[aria-selected=true] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
 .tab-n { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 0 8px; background: var(--accent-soft); color: var(--accent); }
-.filters { background: var(--bg); border-bottom: 1px solid var(--line); padding: 12px 0; }
-@media (min-width: 760px) { .filters { position: sticky; top: 0; z-index: 5; } }
+.filters { background: var(--bg); border-bottom: 1px solid var(--line); padding: 4px 0 12px; }
+@media (min-width: 760px) { .filters { position: sticky; top: var(--tabbar-h, 58px); z-index: 5; } }
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .row + .row { margin-top: 10px; }
 input[type=search], select {
@@ -126,9 +128,13 @@ footer p { margin: 0 0 6px; }
   </div>
 </header>
 
-<div class="filters">
+<div class="tabbar" id="tabbar">
   <div class="wrap">
     <div class="tabs" role="tablist" aria-label="対象で切り替え"><button type="button" class="tab" role="tab" data-aud="business" aria-selected="true">事業者向け<span class="tab-n">19</span></button><button type="button" class="tab" role="tab" data-aud="life" aria-selected="false">くらし向け<span class="tab-n">5</span></button></div>
+  </div>
+</div>
+<div class="filters" id="filters">
+  <div class="wrap">
     <div class="row">
       <input type="search" id="q" autocomplete="off" placeholder="キーワード（例：キッチンカー、エアコン）" aria-label="キーワードで絞り込む">
       <select id="area" aria-label="地域"><option value="">すべての地域</option><option value="福岡市">福岡市</option><option value="福岡県">福岡県</option><option value="久留米市">久留米市</option><option value="九州">九州</option><option value="古賀市">古賀市</option><option value="宗像市">宗像市</option><option value="小郡市">小郡市</option><option value="飯塚市">飯塚市</option><option value="全国">全国</option></select>
@@ -1070,13 +1076,31 @@ footer p { margin: 0 0 6px; }
     else { badge.textContent = '実施中'; badge.classList.add('is-now'); }
   }
 
-  tabs.forEach(t => t.addEventListener('click', () => {
-    audSel = t.dataset.aud;
-    selected.clear();
-    chips.forEach(ch => ch.setAttribute('aria-pressed', 'false'));
-    history.replaceState(null, '', audSel === 'life' ? '#kurashi' : location.pathname);
+  const tabbar = document.getElementById('tabbar');
+  const filters = document.getElementById('filters');
+  const wide = matchMedia('(min-width: 760px)');
+  const setBarH = () => document.documentElement.style.setProperty('--tabbar-h', tabbar.offsetHeight + 'px');
+  setBarH(); window.addEventListener('resize', setBarH);
+
+  // タブの切り替え。履歴に残すので、ブラウザの「戻る」でも前のタブに戻れる
+  function setAud(a, fromHistory) {
+    const changed = a !== audSel;
+    audSel = a;
+    if (changed) {
+      selected.clear();
+      chips.forEach(ch => ch.setAttribute('aria-pressed', 'false'));
+      if (!fromHistory) history.pushState(null, '', a === 'life' ? '#kurashi' : location.pathname + location.search);
+    }
     apply();
-  }));
+    // 下の方を読んでいたときは、一覧の先頭まで戻す
+    const stuck = tabbar.offsetHeight + (wide.matches ? filters.offsetHeight : 0);
+    const y = result.getBoundingClientRect().top + scrollY - stuck - 8;
+    if (scrollY > y) scrollTo({ top: y });
+  }
+  tabs.forEach(t => t.addEventListener('click', () => setAud(t.dataset.aud, false)));
+  const fromHash = () => setAud(location.hash === '#kurashi' ? 'life' : 'business', true);
+  window.addEventListener('popstate', fromHash);
+  window.addEventListener('hashchange', fromHash);
 
   const selected = new Set();
   chips.forEach(ch => ch.addEventListener('click', () => {
