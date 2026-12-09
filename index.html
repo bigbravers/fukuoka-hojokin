@@ -92,6 +92,13 @@ main { padding: 20px 0 8px; }
 .standing h2 { font-size: 20px; margin: 0 0 4px; }
 .standing .lead-s { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
 .is-ongoing .badge { background: var(--line); color: var(--muted); }
+.prov { font-size: 12px; font-weight: 700; border-radius: 6px; padding: 2px 8px; }
+.prov.is-private { background: #fdf0e1; color: #8a4b00; }
+.prov.is-public { background: var(--accent-soft); color: var(--accent); }
+.is-discount .badge:empty { display: none; }
+.is-discount .badge.is-now { background: var(--hot-soft); color: var(--hot); }
+.facts dd.light { font-weight: 400; }
+.checked { margin-left: auto; font-size: 12px; color: var(--muted); }
 .empty { display: none; text-align: center; color: var(--muted); padding: 40px 0; }
 
 .cta {
@@ -114,7 +121,7 @@ footer p { margin: 0 0 6px; }
   <div class="wrap">
     <p class="eyebrow">福岡の補助金ウィークリー</p>
     <h1>福岡の補助金・助成金一覧<br>いま募集中のものを締切順に</h1>
-    <p class="lead">福岡市・福岡県・県内の市町村と国の補助金・助成金をまとめています。事業者向けのほか、子育て・住まい・省エネなど、くらしに使える制度も載せています。毎週更新しています。</p>
+    <p class="lead">福岡市・福岡県・県内の市町村と国の補助金・助成金をまとめています。事業者向けのほか、子育て・住まい・省エネなど、くらしに使える制度や、シニア・子ども向けの交通・施設の割引も載せています。毎週更新しています。</p>
     <div class="stats">
       <span><strong id="open-count">19</strong>件が募集中</span>
       <span><strong id="hot-count">–</strong>件が2週間以内に締切</span>
@@ -128,14 +135,14 @@ footer p { margin: 0 0 6px; }
     <div class="tabs" role="tablist" aria-label="対象で切り替え"><button type="button" class="tab" role="tab" data-aud="business" aria-selected="true">事業者向け<span class="tab-n">19</span></button><button type="button" class="tab" role="tab" data-aud="life" aria-selected="false">くらし向け<span class="tab-n">5</span></button></div>
     <div class="row">
       <input type="search" id="q" autocomplete="off" placeholder="キーワード（例：キッチンカー、エアコン）" aria-label="キーワードで絞り込む">
-      <select id="area" aria-label="地域"><option value="">すべての地域</option><option value="福岡市">福岡市</option><option value="福岡県">福岡県</option><option value="久留米市">久留米市</option><option value="古賀市">古賀市</option><option value="宗像市">宗像市</option><option value="小郡市">小郡市</option><option value="飯塚市">飯塚市</option><option value="全国">全国</option></select>
+      <select id="area" aria-label="地域"><option value="">すべての地域</option><option value="福岡市">福岡市</option><option value="福岡県">福岡県</option><option value="久留米市">久留米市</option><option value="九州">九州</option><option value="古賀市">古賀市</option><option value="宗像市">宗像市</option><option value="小郡市">小郡市</option><option value="飯塚市">飯塚市</option><option value="全国">全国</option></select>
       <select id="sort" aria-label="並べ替え">
         <option value="deadline">締切が近い順</option>
         <option value="max">上限額が大きい順</option>
       </select>
     </div>
     <div class="row">
-      <div class="chips" role="group" aria-label="目的で絞り込む"><button type="button" class="chip" data-aud="business" data-tag="創業" aria-pressed="false">創業</button><button type="button" class="chip" data-aud="business" data-tag="販路開拓" aria-pressed="false">販路開拓</button><button type="button" class="chip" data-aud="business" data-tag="設備投資" aria-pressed="false">設備投資</button><button type="button" class="chip" data-aud="business" data-tag="IT・デジタル" aria-pressed="false">IT・デジタル</button><button type="button" class="chip" data-aud="business" data-tag="人材" aria-pressed="false">人材</button><button type="button" class="chip" data-aud="business" data-tag="飲食・食品" aria-pressed="false">飲食・食品</button><button type="button" class="chip" data-aud="business" data-tag="海外" aria-pressed="false">海外</button><button type="button" class="chip" data-aud="business" data-tag="環境・省エネ" aria-pressed="false">環境・省エネ</button><button type="button" class="chip" data-aud="business" data-tag="防災" aria-pressed="false">防災</button><button type="button" class="chip" data-aud="business" data-tag="事業承継" aria-pressed="false">事業承継</button><button type="button" class="chip" data-aud="business" data-tag="その他" aria-pressed="false">その他</button><button type="button" class="chip" data-aud="life" data-tag="子育て" aria-pressed="false">子育て</button><button type="button" class="chip" data-aud="life" data-tag="住まい" aria-pressed="false">住まい</button><button type="button" class="chip" data-aud="life" data-tag="省エネ・太陽光" aria-pressed="false">省エネ・太陽光</button><button type="button" class="chip" data-aud="life" data-tag="障がい・福祉" aria-pressed="false">障がい・福祉</button><button type="button" class="chip" data-aud="life" data-tag="医療・健康" aria-pressed="false">医療・健康</button><button type="button" class="chip" data-aud="life" data-tag="学び・就職" aria-pressed="false">学び・就職</button></div>
+      <div class="chips" role="group" aria-label="目的で絞り込む"><button type="button" class="chip" data-aud="business" data-tag="創業" aria-pressed="false">創業</button><button type="button" class="chip" data-aud="business" data-tag="販路開拓" aria-pressed="false">販路開拓</button><button type="button" class="chip" data-aud="business" data-tag="設備投資" aria-pressed="false">設備投資</button><button type="button" class="chip" data-aud="business" data-tag="IT・デジタル" aria-pressed="false">IT・デジタル</button><button type="button" class="chip" data-aud="business" data-tag="人材" aria-pressed="false">人材</button><button type="button" class="chip" data-aud="business" data-tag="飲食・食品" aria-pressed="false">飲食・食品</button><button type="button" class="chip" data-aud="business" data-tag="海外" aria-pressed="false">海外</button><button type="button" class="chip" data-aud="business" data-tag="環境・省エネ" aria-pressed="false">環境・省エネ</button><button type="button" class="chip" data-aud="business" data-tag="防災" aria-pressed="false">防災</button><button type="button" class="chip" data-aud="business" data-tag="事業承継" aria-pressed="false">事業承継</button><button type="button" class="chip" data-aud="business" data-tag="その他" aria-pressed="false">その他</button><button type="button" class="chip" data-aud="life" data-tag="子育て" aria-pressed="false">子育て</button><button type="button" class="chip" data-aud="life" data-tag="住まい" aria-pressed="false">住まい</button><button type="button" class="chip" data-aud="life" data-tag="省エネ・太陽光" aria-pressed="false">省エネ・太陽光</button><button type="button" class="chip" data-aud="life" data-tag="高齢・介護" aria-pressed="false">高齢・介護</button><button type="button" class="chip" data-aud="life" data-tag="障がい・福祉" aria-pressed="false">障がい・福祉</button><button type="button" class="chip" data-aud="life" data-tag="医療・健康" aria-pressed="false">医療・健康</button><button type="button" class="chip" data-aud="life" data-tag="学び・就職" aria-pressed="false">学び・就職</button><button type="button" class="chip" data-aud="life" data-tag="交通・おでかけ" aria-pressed="false">交通・おでかけ</button></div>
     </div>
     <div class="row">
       <label class="toggle"><input type="checkbox" id="show-paused" checked> 受付停止中も表示する</label>
@@ -787,6 +794,222 @@ footer p { margin: 0 0 6px; }
       </div>
     </section>
 
+    <section class="standing" id="discounts" hidden>
+      <h2>おトクな割引・サービス（シニア・子ども）</h2>
+      <p class="lead-s">補助金ではありませんが、福岡で使える交通や施設の割引をまとめています。鉄道・バス会社などの割引には「民間」、市や県の制度には「公的」と付けています。料金や期間は変わることがあるので、使う前に公式ページを確認してください。<span id="discounts-count"></span></p>
+      <div class="grid" id="grid-discounts">
+<article class="card is-discount" data-aud="life" data-for="senior"
+  data-area="福岡県" data-tags="高齢・介護,交通・おでかけ"
+  data-start="" data-end=""
+  data-status="open" data-text="グランドパス65・グランドパス75（西鉄バス乗り放題定期券）西鉄の路線バスが全線乗り放題になる定期券。高速・特急バスの対象路線も半額。65歳の誕生日前後1ヶ月だけ買える「お誕生日券」は1ヶ月4,300円。西鉄">
+  <div class="card-head">
+    <span class="prov is-private">民間</span>
+    <span class="badge" data-badge></span>
+    <span class="area">西鉄</span>
+  </div>
+  <h3><a href="https://www.nishitetsu.jp/bus/teiki/grandpass65/" target="_blank" rel="noopener">グランドパス65・グランドパス75（西鉄バス乗り放題定期券）</a></h3>
+  <p class="summary">西鉄の路線バスが全線乗り放題になる定期券。高速・特急バスの対象路線も半額。65歳の誕生日前後1ヶ月だけ買える「お誕生日券」は1ヶ月4,300円。</p>
+  <dl class="facts">
+    <div><dt>対象</dt><dd>65歳以上（75歳以上はさらに安い75を選べる）</dd></div>
+    <div><dt>料金</dt><dd>65：1ヶ月6,300円・1年52,900円／75：1ヶ月5,000円・1年42,000円</dd></div>
+    
+    <div><dt>使い方</dt><dd class="light">西鉄バスの定期券窓口で購入（nimoca に載せる）</dd></div>
+  </dl>
+  <div class="tags"><span class="tag">高齢・介護</span><span class="tag">交通・おでかけ</span><span class="checked">12/9 確認</span></div>
+</article>
+<article class="card is-discount" data-aud="life" data-for="senior"
+  data-area="九州" data-tags="高齢・介護,交通・おでかけ"
+  data-start="" data-end=""
+  data-status="open" data-text="JR九州ジパング倶楽部（JR運賃・料金の割引）JR線を片道101km以上利用するとき、運賃・料金が2割引（3枚目まで）または3割引になる会員制度。JR九州">
+  <div class="card-head">
+    <span class="prov is-private">民間</span>
+    <span class="badge" data-badge></span>
+    <span class="area">JR九州</span>
+  </div>
+  <h3><a href="https://www.jrkyushu.co.jp/train/jpc/" target="_blank" rel="noopener">JR九州ジパング倶楽部（JR運賃・料金の割引）</a></h3>
+  <p class="summary">JR線を片道101km以上利用するとき、運賃・料金が2割引（3枚目まで）または3割引になる会員制度。</p>
+  <dl class="facts">
+    <div><dt>対象</dt><dd>65歳以上</dd></div>
+    <div><dt>料金</dt><dd>年会費3,840円</dd></div>
+    
+    <div><dt>使い方</dt><dd class="light">郵送で入会（駅・旅行会社では受付なし）</dd></div>
+  </dl>
+  <div class="tags"><span class="tag">高齢・介護</span><span class="tag">交通・おでかけ</span><span class="checked">12/9 確認</span></div>
+</article>
+<article class="card is-discount" data-aud="life" data-for="senior"
+  data-area="九州" data-tags="高齢・介護,交通・おでかけ"
+  data-start="" data-end=""
+  data-status="open" data-text="ハロー！自由時間クラブ（JR九州のシニア会員）九州新幹線・特急が3日間乗り放題の「ハロー！自由時間ネットパス」を買える。ジパング倶楽部にも入っていれば、ネット予約で201km以上乗るとき3割引。JR九州">
+  <div class="card-head">
+    <span class="prov is-private">民間</span>
+    <span class="badge" data-badge></span>
+    <span class="area">JR九州</span>
+  </div>
+  <h3><a href="https://www.jrkyushu.co.jp/hello/freetimeschedule/about/" target="_blank" rel="noopener">ハロー！自由時間クラブ（JR九州のシニア会員）</a></h3>
+  <p class="summary">九州新幹線・特急が3日間乗り放題の「ハロー！自由時間ネットパス」を買える。ジパング倶楽部にも入っていれば、ネット予約で201km以上乗るとき3割引。</p>
+  <dl class="facts">
+    <div><dt>対象</dt><dd>60歳以上</dd></div>
+    <div><dt>料金</dt><dd>入会費・年会費とも無料</dd></div>
+    
+    <div><dt>使い方</dt><dd class="light">インターネットで入会</dd></div>
+  </dl>
+  <div class="tags"><span class="tag">高齢・介護</span><span class="tag">交通・おでかけ</span><span class="checked">12/9 確認</span></div>
+</article>
+<article class="card is-discount" data-aud="life" data-for="senior"
+  data-area="福岡市" data-tags="高齢・介護,交通・おでかけ"
+  data-start="" data-end=""
+  data-status="open" data-text="福岡市 高齢者乗車券地下鉄・西鉄・JRなどで使える交通用ICカード、タクシー助成券など8種類から1つを選んで受け取れる。交付額は申請した月と所得段階で変わる。福岡市">
+  <div class="card-head">
+    <span class="prov is-public">公的</span>
+    <span class="badge" data-badge></span>
+    <span class="area">福岡市</span>
+  </div>
+  <h3><a href="https://www.city.fukuoka.lg.jp/fukushi/oldage-welfare/health/00/01/1-010207_5_3_2_2-2.html" target="_blank" rel="noopener">福岡市 高齢者乗車券</a></h3>
+  <p class="summary">地下鉄・西鉄・JRなどで使える交通用ICカード、タクシー助成券など8種類から1つを選んで受け取れる。交付額は申請した月と所得段階で変わる。</p>
+  <dl class="facts">
+    <div><dt>対象</dt><dd>福岡市在住の70歳以上（介護保険料の所得段階1〜7）</dd></div>
+    <div><dt>料金</dt><dd>年度あたり最大12,000円分</dd></div>
+    
+    <div><dt>使い方</dt><dd class="light">オンラインまたは郵送で申請（70歳の誕生日の前日から）</dd></div>
+  </dl>
+  <div class="tags"><span class="tag">高齢・介護</span><span class="tag">交通・おでかけ</span><span class="checked">12/9 確認</span></div>
+</article>
+<article class="card is-discount" data-aud="life" data-for="senior"
+  data-area="福岡市" data-tags="高齢・介護,交通・おでかけ"
+  data-start="" data-end=""
+  data-status="open" data-text="福岡市の施設が無料・割引（65歳以上）動植物園・市美術館・アジア美術館・博物館・松風園などが無料。福岡タワー・海づり公園などは割引。市の体育館・市民プールは65〜69歳が半額、70歳以上は無料。福岡市">
+  <div class="card-head">
+    <span class="prov is-public">公的</span>
+    <span class="badge" data-badge></span>
+    <span class="area">福岡市</span>
+  </div>
+  <h3><a href="https://www.city.fukuoka.lg.jp/fukushi/oldage-welfare/health/00/01/1-010201_2.html" target="_blank" rel="noopener">福岡市の施設が無料・割引（65歳以上）</a></h3>
+  <p class="summary">動植物園・市美術館・アジア美術館・博物館・松風園などが無料。福岡タワー・海づり公園などは割引。市の体育館・市民プールは65〜69歳が半額、70歳以上は無料。</p>
+  <dl class="facts">
+    <div><dt>対象</dt><dd>福岡市在住の65歳以上</dd></div>
+    <div><dt>料金</dt><dd>無料または割引</dd></div>
+    
+    <div><dt>使い方</dt><dd class="light">窓口でマイナンバーカード・運転免許証など（住所・年齢がわかるもの）を見せる</dd></div>
+  </dl>
+  <div class="tags"><span class="tag">高齢・介護</span><span class="tag">交通・おでかけ</span><span class="checked">12/9 確認</span></div>
+</article>
+<article class="card is-discount" data-aud="life" data-for="senior"
+  data-area="福岡市" data-tags="高齢・介護,交通・おでかけ"
+  data-start="" data-end=""
+  data-status="open" data-text="北九州・熊本・鹿児島市の施設も市民料金で（4市連携）4市の交流連携協定で、熊本城・熊本市動植物園・小倉城・到津の森公園・平川動物公園などが、福岡市民も地元の高齢者料金で入れる（無料または割引。鹿児島市は70歳以上）。福岡市">
+  <div class="card-head">
+    <span class="prov is-public">公的</span>
+    <span class="badge" data-badge></span>
+    <span class="area">福岡市</span>
+  </div>
+  <h3><a href="https://www.city.fukuoka.lg.jp/soki/kikaku/shisei/waribiki.html" target="_blank" rel="noopener">北九州・熊本・鹿児島市の施設も市民料金で（4市連携）</a></h3>
+  <p class="summary">4市の交流連携協定で、熊本城・熊本市動植物園・小倉城・到津の森公園・平川動物公園などが、福岡市民も地元の高齢者料金で入れる（無料または割引。鹿児島市は70歳以上）。</p>
+  <dl class="facts">
+    <div><dt>対象</dt><dd>福岡市在住の65歳以上</dd></div>
+    <div><dt>料金</dt><dd>無料または割引</dd></div>
+    
+    <div><dt>使い方</dt><dd class="light">窓口で住所・年齢がわかる公的な証明書を見せる</dd></div>
+  </dl>
+  <div class="tags"><span class="tag">高齢・介護</span><span class="tag">交通・おでかけ</span><span class="checked">12/9 確認</span></div>
+</article>
+<article class="card is-discount" data-aud="life" data-for="kids"
+  data-area="福岡県" data-tags="子育て,交通・おでかけ"
+  data-start="2026-12-24" data-end="2027-01-11"
+  data-status="open" data-text="こども50円バス（西鉄バス）実施期間中、小学生以下は西鉄の路線バス・特急バスがどこまで乗っても1回50円。nimoca は通常の子ども運賃を引いたあと、翌月末までに差額がポイントで戻る。長期休みだけの実施（土日祝は対象外）。西鉄">
+  <div class="card-head">
+    <span class="prov is-private">民間</span>
+    <span class="badge" data-badge></span>
+    <span class="area">西鉄</span>
+  </div>
+  <h3><a href="https://www.nishitetsu.jp/bus/norikata/buschild50yen/" target="_blank" rel="noopener">こども50円バス（西鉄バス）</a></h3>
+  <p class="summary">実施期間中、小学生以下は西鉄の路線バス・特急バスがどこまで乗っても1回50円。nimoca は通常の子ども運賃を引いたあと、翌月末までに差額がポイントで戻る。長期休みだけの実施（土日祝は対象外）。</p>
+  <dl class="facts">
+    <div><dt>対象</dt><dd>小学生以下</dd></div>
+    <div><dt>料金</dt><dd>1回50円</dd></div>
+    <div><dt>期間</dt><dd>冬休み 12/24〜1/11（春休み・GW・夏休みにも実施）</dd></div>
+    <div><dt>使い方</dt><dd class="light">現金なら降りるときに「小学生です」と伝えて50円。nimoca 以外のICカードは対象外</dd></div>
+  </dl>
+  <div class="tags"><span class="tag">子育て</span><span class="tag">交通・おでかけ</span><span class="checked">12/9 確認</span></div>
+</article>
+<article class="card is-discount" data-aud="life" data-for="kids"
+  data-area="福岡県" data-tags="子育て,交通・おでかけ"
+  data-start="" data-end=""
+  data-status="open" data-text="小児用nimoca限定 こども実質50円電車（西鉄電車）小児用nimoca で乗ると、西鉄電車がどこまで乗っても1回実質50円（差額は翌月末までにポイントで戻る）。土日祝と長期休みに実施。西鉄">
+  <div class="card-head">
+    <span class="prov is-private">民間</span>
+    <span class="badge" data-badge></span>
+    <span class="area">西鉄</span>
+  </div>
+  <h3><a href="https://www.nishitetsu.jp/train/trainchild50yen/" target="_blank" rel="noopener">小児用nimoca限定 こども実質50円電車（西鉄電車）</a></h3>
+  <p class="summary">小児用nimoca で乗ると、西鉄電車がどこまで乗っても1回実質50円（差額は翌月末までにポイントで戻る）。土日祝と長期休みに実施。</p>
+  <dl class="facts">
+    <div><dt>対象</dt><dd>小児用nimoca を使う子ども</dd></div>
+    <div><dt>料金</dt><dd>1回実質50円</dd></div>
+    <div><dt>期間</dt><dd>土日祝・長期休み</dd></div>
+    <div><dt>使い方</dt><dd class="light">小児用nimoca で改札を通るだけ（大人用・他社ICカード・現金は対象外）</dd></div>
+  </dl>
+  <div class="tags"><span class="tag">子育て</span><span class="tag">交通・おでかけ</span><span class="checked">12/9 確認</span></div>
+</article>
+<article class="card is-discount" data-aud="life" data-for="kids"
+  data-area="九州" data-tags="子育て,交通・おでかけ"
+  data-start="2026-12-24" data-end="2027-01-11"
+  data-status="open" data-text="こどもぼうけんきっぷ（JR九州）小学6年生以下が、JR九州の普通・快速列車とJR九州バスの路線バスに1日100円で乗り放題。特急券を別に買えば新幹線・特急にも乗れる。春休み・夏休み・冬休みなどに期間限定で発売。JR九州">
+  <div class="card-head">
+    <span class="prov is-private">民間</span>
+    <span class="badge" data-badge></span>
+    <span class="area">JR九州</span>
+  </div>
+  <h3><a href="https://www.jrkyushu.co.jp/railway/bouken/winter2026/" target="_blank" rel="noopener">こどもぼうけんきっぷ（JR九州）</a></h3>
+  <p class="summary">小学6年生以下が、JR九州の普通・快速列車とJR九州バスの路線バスに1日100円で乗り放題。特急券を別に買えば新幹線・特急にも乗れる。春休み・夏休み・冬休みなどに期間限定で発売。</p>
+  <dl class="facts">
+    <div><dt>対象</dt><dd>小学6年生以下</dd></div>
+    <div><dt>料金</dt><dd>1日100円</dd></div>
+    <div><dt>期間</dt><dd>冬休み 12/24〜1/11（発売は1/10まで）</dd></div>
+    <div><dt>使い方</dt><dd class="light">JR九州インターネット列車予約か指定席券売機で、使う日の前日までに購入（駅窓口・当日は不可）</dd></div>
+  </dl>
+  <div class="tags"><span class="tag">子育て</span><span class="tag">交通・おでかけ</span><span class="checked">12/9 確認</span></div>
+</article>
+<article class="card is-discount" data-aud="life" data-for="kids"
+  data-area="福岡県" data-tags="子育て"
+  data-start="" data-end=""
+  data-status="open" data-text="子育て応援パスポート（子育て応援の店）登録して協賛店でパスポートを見せると、割引・プレゼント・ポイントなどのサービスが受けられる。内容はお店ごとに違う。全国の協賛店でも使える。福岡県＋協賛店">
+  <div class="card-head">
+    <span class="prov is-public">公的</span>
+    <span class="badge" data-badge></span>
+    <span class="area">福岡県＋協賛店</span>
+  </div>
+  <h3><a href="https://www.pref.fukuoka.lg.jp/contents/kosodateouennomise.html" target="_blank" rel="noopener">子育て応援パスポート（子育て応援の店）</a></h3>
+  <p class="summary">登録して協賛店でパスポートを見せると、割引・プレゼント・ポイントなどのサービスが受けられる。内容はお店ごとに違う。全国の協賛店でも使える。</p>
+  <dl class="facts">
+    <div><dt>対象</dt><dd>18歳未満の子どもがいる家庭</dd></div>
+    <div><dt>料金</dt><dd>登録無料</dd></div>
+    
+    <div><dt>使い方</dt><dd class="light">アプリ・Web などで利用登録</dd></div>
+  </dl>
+  <div class="tags"><span class="tag">子育て</span><span class="checked">12/9 確認</span></div>
+</article>
+<article class="card is-discount" data-aud="life" data-for="kids"
+  data-area="福岡市" data-tags="子育て,交通・おでかけ"
+  data-start="" data-end=""
+  data-status="open" data-text="福岡市動植物園（中学生以下は無料）中学生以下は入園無料（大人600円）。福岡市在住の65歳以上も無料。福岡市">
+  <div class="card-head">
+    <span class="prov is-public">公的</span>
+    <span class="badge" data-badge></span>
+    <span class="area">福岡市</span>
+  </div>
+  <h3><a href="https://zoo.city.fukuoka.lg.jp/" target="_blank" rel="noopener">福岡市動植物園（中学生以下は無料）</a></h3>
+  <p class="summary">中学生以下は入園無料（大人600円）。福岡市在住の65歳以上も無料。</p>
+  <dl class="facts">
+    <div><dt>対象</dt><dd>中学生以下</dd></div>
+    <div><dt>料金</dt><dd>入園無料</dd></div>
+    
+    <div><dt>使い方</dt><dd class="light">そのまま入園</dd></div>
+  </dl>
+  <div class="tags"><span class="tag">子育て</span><span class="tag">交通・おでかけ</span><span class="checked">12/9 確認</span></div>
+</article>
+      </div>
+    </section>
+
     <section class="cta">
       <p><strong>事業者向けの補助金は、どれが使えるか毎週 note で解説しています。</strong><br>
       新着・締切間近・受付再開の情報を、今週のポイントとあわせてお届けします。</p>
@@ -800,6 +1023,7 @@ footer p { margin: 0 0 6px; }
     <p>掲載内容は jGrants（デジタル庁）、福岡市・福岡県の公開情報をもとに要約したものです。申請前に必ず公式の募集要項をご確認ください。</p>
     <p>締切や受付状況は予告なく変わることがあります。予算に達して早く終了する制度もあります。</p>
     <p>くらし向けは、自分で申し込む必要がある制度を載せています。児童手当など、対象の方のほぼ全員が受け取る手当は載せていないので、お住まいの市区町村の窓口・公式ページでご確認ください。</p>
+    <p>シニア・子ども向けの割引は、各社・各自治体の公式ページを月1回確認しています。カードの「確認」の日付が最後に確かめた日です。</p>
   </div>
 </footer>
 
@@ -810,6 +1034,8 @@ footer p { margin: 0 0 6px; }
   const standing = document.getElementById('standing');
   const cards = [...grid.querySelectorAll('.card')];
   const cardsS = [...gridS.querySelectorAll('.card')];
+  const discSec = document.getElementById('discounts');
+  const cardsD = [...document.querySelectorAll('#grid-discounts .card')];
   const q = document.getElementById('q');
   const area = document.getElementById('area');
   const sort = document.getElementById('sort');
@@ -836,6 +1062,17 @@ footer p { margin: 0 0 6px; }
   }
   for (const c of cards) if (!c.dataset.expired && c.dataset.status !== 'paused') openN[c.dataset.aud]++;
   tabs.forEach(t => t.querySelector('.tab-n').textContent = openN[t.dataset.aud]);
+
+  // 割引の期間表示：始まる前は「○/○から」、期間中は「実施中」、終わったら「期間外」（受付停止中と同じ扱い）
+  for (const c of cardsD) {
+    const s = c.dataset.start, e = c.dataset.end;
+    if (!s && !e) continue;
+    const badge = c.querySelector('[data-badge]');
+    const st = s ? new Date(s + 'T00:00:00') : null, en = e ? new Date(e + 'T00:00:00') : null;
+    if (en && en < today) { badge.textContent = '期間外'; c.dataset.status = 'paused'; c.classList.add('is-paused'); }
+    else if (st && st > today) badge.textContent = `${st.getMonth() + 1}/${st.getDate()}から`;
+    else { badge.textContent = '実施中'; badge.classList.add('is-now'); }
+  }
 
   tabs.forEach(t => t.addEventListener('click', () => {
     audSel = t.dataset.aud;
@@ -874,6 +1111,10 @@ footer p { margin: 0 0 6px; }
     let shownS = 0;
     for (const c of cardsS) { const ok = match(c); c.hidden = !ok; if (ok) shownS++; }
     standing.hidden = !shownS;
+    let shownD = 0;
+    for (const c of cardsD) { const ok = match(c); c.hidden = !ok; if (ok) shownD++; }
+    discSec.hidden = !shownD;
+    document.getElementById('discounts-count').textContent = `（${shownD}件）`;
     document.getElementById('standing-count').textContent = `（${shownS}件）`;
     const key = c => sort.value === 'max'
       ? -Number(c.dataset.max)
@@ -884,7 +1125,7 @@ footer p { margin: 0 0 6px; }
       .forEach(c => gridS.appendChild(c));
     else cardsS.forEach(c => gridS.appendChild(c));
     result.textContent = `${shown}件を表示中`;
-    empty.style.display = (shown || shownS) ? 'none' : 'block';
+    empty.style.display = (shown || shownS || shownD) ? 'none' : 'block';
   }
   apply();
   // ブラウザが「戻る」などで前回の入力値を復元したときも、表示を合わせる
