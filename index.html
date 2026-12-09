@@ -7,17 +7,13 @@
 <meta name="description" content="福岡市・福岡県・県内市町村と国の補助金・助成金のうち、いま募集中のものを締切順にまとめています。事業者向けに加え、子育て・住まい・省エネなど、くらし向けの制度も掲載。毎週更新。">
 <style>
 :root {
-  --bg: #f7f6f2; --surface: #ffffff; --text: #1d2a26; --muted: #5d6b66;
-  --line: #e2e0d8; --accent: #0f6e5a; --accent-soft: #e3f1ec;
-  --hot: #b3261e; --hot-soft: #fbe9e7; --warn: #8a5a00; --warn-soft: #fdf1d8;
+  /* ベージュ基調（ダークモードでも同じ明るい配色にする） */
+  color-scheme: light;
+  --bg: #f4ede1; --surface: #fffcf6; --text: #3b3127; --muted: #7a6b5b;
+  --line: #e4d8c4; --accent: #2f6f58; --accent-soft: #e6eedf;
+  --hot: #b3402a; --hot-soft: #f8e3da; --warn: #8a5a00; --warn-soft: #f8ebcf;
+  --hero: #ece1cf;
   --radius: 14px;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111715; --surface: #19211e; --text: #e7ece9; --muted: #9aa8a2;
-    --line: #2c3833; --accent: #5cc4a8; --accent-soft: #1f3a32;
-    --hot: #ff8a80; --hot-soft: #3a1f1d; --warn: #f2c26b; --warn-soft: #3a2f17;
-  }
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -28,7 +24,7 @@ body {
 }
 a { color: var(--accent); }
 .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
-header.hero { padding: 40px 0 24px; }
+header.hero { padding: 40px 0 24px; background: var(--hero); border-bottom: 1px solid var(--line); }
 .eyebrow { color: var(--accent); font-weight: 700; font-size: 14px; letter-spacing: .04em; margin: 0; }
 h1 { font-size: clamp(24px, 5vw, 34px); line-height: 1.35; margin: 6px 0 12px; }
 .lead { color: var(--muted); margin: 0 0 16px; }
